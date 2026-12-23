@@ -27,6 +27,15 @@ jobs:
       - name: Run invariants gate (validate-data.py)
         run: python3 scripts/validate-data.py
 
+      - name: Assemble and smoke-test Pages artifact
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='_site' ./ _site/
+          test -f _site/CNAME
+          test -f _site/media-types/application/json.html
+          test -f _site/dea/application/json.html
+          test -f _site/data/paths.tsv
+
       - name: En-dash / em-dash sweep (D-004 cardinal rule)
         run: |
           if grep -rnP '[\x{2013}\x{2014}\x{2E3B}]' --include='*.md' --include='*.yml' --include='*.html' --include='*.py' --include='*.sh' --include='*.json' . ; then
