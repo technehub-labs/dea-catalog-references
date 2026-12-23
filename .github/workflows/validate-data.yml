@@ -21,8 +21,20 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Generate publication HTML
+        run: python3 scripts/build-html.py
+
       - name: Run invariants gate (validate-data.py)
         run: python3 scripts/validate-data.py
+
+      - name: Assemble and smoke-test Pages artifact
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='_site' ./ _site/
+          test -f _site/CNAME
+          test -f _site/media-types/application/json.html
+          test -f _site/dea/application/json.html
+          test -f _site/data/paths.tsv
 
       - name: En-dash / em-dash sweep (D-004 cardinal rule)
         run: |
@@ -34,7 +46,6 @@ jobs:
       - name: Semi-colon-trio sweep (D-005 cardinal rule)
         run: |
           matches=$(grep -rnF ';;;' --include='*.md' --include='*.html' --include='*.py' --include='*.sh' --include='*.json' --exclude-dir='.github' . || true)
-          # Also exclude the validator/wave files themselves, which embed the literal triple-semicolon as data, not as prose
           if echo "$matches" | grep -v '^./scripts/validate-data.py:' | grep . ; then
             echo "FAILED: triple-semicolon present in non-script files" >&2; exit 1
           fi

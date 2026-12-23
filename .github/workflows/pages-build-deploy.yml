@@ -21,18 +21,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
-      - name: Build (no-op; static site)
-        run: echo "Static site; no build step."
+      - name: Generate publication HTML
+        run: python3 scripts/build-html.py
+
+      - name: Validate generated publication
+        run: python3 scripts/validate-data.py
+
+      - name: Assemble Pages artifact
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='_site' ./ _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     environment:

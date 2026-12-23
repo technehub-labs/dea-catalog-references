@@ -3,6 +3,8 @@ _site/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
+/dea/application/
+/media-types/application/
 
 # Python
 __pycache__/
