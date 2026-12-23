@@ -53,6 +53,14 @@ The `metamodel-pointer.yaml` for this repo is **to be generated** by the `dea-ar
 
 This catalog sits **below** the L1 OpenDEA catalogs and **adjacent to** the ECF metaframework. ECF coordinates enumerated here are the canonical 7 x 7 enumeration from `technehub-labs/dea-metaframework/framework/matrix.md` (the framework's center of gravity). When an OpenDEA catalog entry carries an `ecfConformance` block, the coordinate string here is the lookup target.
 
+## Generated publication output
+
+Per-record HTML pages and Path B-1 redirect shims are generated during CI and
+GitHub Pages deployment. They are not tracked source files. The JSON mirrors,
+source provenance, generator scripts, and `data/paths.tsv` remain the tracked
+inputs. The build validates the generated site before deployment; public URL
+paths remain unchanged. See [Generated publication output](docs/GENERATED-PUBLICATION.md).
+
 ## Repository structure (current reality)
 
 ```
