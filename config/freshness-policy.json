@@ -1,0 +1,31 @@
+{
+  "policy_version": "1.0.0",
+  "time_basis": "UTC",
+  "request_timeout_seconds": 30,
+  "sources": [
+    {
+      "id": "iana-media-types",
+      "name": "IANA media types",
+      "url": "https://www.iana.org/assignments/media-types/media-types.xml",
+      "snapshot_path": "data/media-types/iana-media-types.json",
+      "refresh_cadence_days": 7,
+      "stale_after_days": 45
+    },
+    {
+      "id": "iana-uri-schemes",
+      "name": "IANA URI schemes",
+      "url": "https://www.iana.org/assignments/uri-schemes/uri-schemes.xml",
+      "snapshot_path": "data/uri-schemes/iana-uri-schemes.json",
+      "refresh_cadence_days": 7,
+      "stale_after_days": 45
+    },
+    {
+      "id": "ecf-matrix",
+      "name": "Enterprise Concept Framework matrix",
+      "url": "https://raw.githubusercontent.com/technehub-labs/dea-metaframework/main/framework/matrix.md",
+      "snapshot_path": "data/ecf-coordinates/coordinates.json",
+      "refresh_cadence_days": 30,
+      "stale_after_days": 90
+    }
+  ]
+}
