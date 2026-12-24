@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   observe-and-publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -56,11 +57,11 @@ jobs:
           This workflow does not modify snapshots or accept baselines. Reconcile changes through the normal parser, validation and pull-request process. After the corresponding snapshots have been reviewed and updated, an authorised maintainer may explicitly accept source digests only when they match the generated snapshots.
           EOF
           )"
-          existing="$(gh issue list --state open --search "$title in:title" --json number --jq 'length')"
-          if [ "$existing" = "0" ]; then
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
             gh issue create --title "$title" --body "$body"
           else
-            echo "An open upstream freshness review issue already exists; no duplicate created."
+            gh issue edit "$existing" --body "$body"
           fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
