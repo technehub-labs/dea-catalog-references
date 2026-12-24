@@ -17,6 +17,28 @@ OpenDEA separates normative semantic definitions, catalogued enterprise content,
 
 The repository is **not an L1-L4 enterprise-entity catalog**. Its records are reference data, not Business Processes, Capabilities, Information Assets, Information System Services or other domain entities. A downstream catalog may refer to a media type, URI scheme or ECF coordinate, but that does not make the mirrored record an OpenDEA entity.
 
+### Position in the current OpenDEA foundation
+
+OpenDEA is advancing as a governed, model-driven enterprise architecture portfolio. The architecture framework establishes the enterprise architecture foundation; the Enterprise Concept Framework supplies the organizing conceptual structure; the concepts model and canonical metamodel define the shared semantic vocabulary and constraints; ontology and semantic-architecture work provide formal and semantic representations; catalogs instantiate governed specializations and enterprise content; tooling and applications consume those assets.
+
+```mermaid
+flowchart TD
+    AF["Architecture Framework"] --> ECF["Enterprise Concept Framework / Metaframework"]
+    ECF --> CM["Concepts Model"]
+    CM --> MM["Canonical DEA Metamodel"]
+    MM --> ONTO["Enterprise Ontology"]
+    MM --> SA["Semantic Architecture"]
+    ONTO --> CAT["OpenDEA Catalogs"]
+    SA --> CAT
+    CAT --> TOOL["Tooling"]
+    TOOL --> APP["Applications"]
+    REF["Reference Registry"] -. "supporting reference data" .-> CAT
+    REF -. "ECF coordinate lookup" .-> ECF
+```
+
+This registry supports that portfolio by publishing stable reference lookups. It does not sit in the normative dependency spine as a semantic authority, and it must not be used to duplicate metamodel definitions or catalog-owned entity records. Structural or semantic changes continue to flow through the applicable Change Request and Architecture Decision Record processes in the owning foundation repository.
+
+
 ### Authority boundaries
 
 | Subject | Authority | This repository's role |
