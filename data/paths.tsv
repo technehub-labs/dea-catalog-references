@@ -1,5 +1,6 @@
 aaa	/uri-schemes/aaa
 aaas	/uri-schemes/aaas
+aauth	/uri-schemes/aauth
 about	/uri-schemes/about
 acap	/uri-schemes/acap
 acct	/uri-schemes/acct
@@ -156,6 +157,7 @@ application/dash+xml	/media-types/application/dash+xml
 application/dash-patch+xml	/media-types/application/dash-patch+xml
 application/dashdelta	/media-types/application/dashdelta
 application/davmount+xml	/media-types/application/davmount+xml
+application/dc+sd-jwt	/media-types/application/dc+sd-jwt
 application/dca-rft	/media-types/application/dca-rft
 application/DCD	/media-types/application/DCD
 application/dec-dx	/media-types/application/dec-dx
@@ -419,6 +421,7 @@ application/prs.implied-object+json	/media-types/application/prs.implied-object+
 application/prs.implied-object+json-seq	/media-types/application/prs.implied-object+json-seq
 application/prs.implied-object+yaml	/media-types/application/prs.implied-object+yaml
 application/prs.implied-structure	/media-types/application/prs.implied-structure
+application/prs.ktb+zip	/media-types/application/prs.ktb+zip
 application/prs.mayfile	/media-types/application/prs.mayfile
 application/prs.nprend	/media-types/application/prs.nprend
 application/prs.plucker	/media-types/application/prs.plucker
@@ -426,6 +429,7 @@ application/prs.rdf-xml-crypt	/media-types/application/prs.rdf-xml-crypt
 application/prs.sclt	/media-types/application/prs.sclt
 application/prs.vcfbzip2	/media-types/application/prs.vcfbzip2
 application/prs.xsf+xml	/media-types/application/prs.xsf+xml
+application/prs.zbook	/media-types/application/prs.zbook
 application/pskc+xml	/media-types/application/pskc+xml
 application/pvd+json	/media-types/application/pvd+json
 application/QSIG	/media-types/application/QSIG
@@ -448,6 +452,7 @@ application/roughtime-server+json	/media-types/application/roughtime-server+json
 application/route-apd+xml	/media-types/application/route-apd+xml
 application/route-s-tsid+xml	/media-types/application/route-s-tsid+xml
 application/route-usd+xml	/media-types/application/route-usd+xml
+application/rpki-aspa	/media-types/application/rpki-aspa
 application/rpki-ccr	/media-types/application/rpki-ccr
 application/rpki-ccr+gzip	/media-types/application/rpki-ccr+gzip
 application/rpki-checklist	/media-types/application/rpki-checklist
@@ -759,6 +764,7 @@ application/vnd.banana-accounting	/media-types/application/vnd.banana-accounting
 application/vnd.bbf.usp.error	/media-types/application/vnd.bbf.usp.error
 application/vnd.bbf.usp.msg	/media-types/application/vnd.bbf.usp.msg
 application/vnd.bbf.usp.msg+json	/media-types/application/vnd.bbf.usp.msg+json
+application/vnd.BCG.TrustDeclaration	/media-types/application/vnd.BCG.TrustDeclaration
 application/vnd.bekitzur-stech+json	/media-types/application/vnd.bekitzur-stech+json
 application/vnd.belightsoft.lhzd+zip	/media-types/application/vnd.belightsoft.lhzd+zip
 application/vnd.belightsoft.lhzl+zip	/media-types/application/vnd.belightsoft.lhzl+zip
@@ -775,6 +781,7 @@ application/vnd.bpf3	/media-types/application/vnd.bpf3
 application/vnd.businessobjects	/media-types/application/vnd.businessobjects
 application/vnd.byu.uapi+json	/media-types/application/vnd.byu.uapi+json
 application/vnd.bzip3	/media-types/application/vnd.bzip3
+application/vnd.c3voc.schedule+json	/media-types/application/vnd.c3voc.schedule+json
 application/vnd.c3voc.schedule+xml	/media-types/application/vnd.c3voc.schedule+xml
 application/vnd.cab-jscript	/media-types/application/vnd.cab-jscript
 application/vnd.canon-cpdl	/media-types/application/vnd.canon-cpdl
@@ -801,7 +808,10 @@ application/vnd.cmmf-encoder-configuration+json	/media-types/application/vnd.cmm
 application/vnd.cncf.helm.chart.content.v1.tar+gzip	/media-types/application/vnd.cncf.helm.chart.content.v1.tar+gzip
 application/vnd.cncf.helm.chart.provenance.v1.prov	/media-types/application/vnd.cncf.helm.chart.provenance.v1.prov
 application/vnd.cncf.helm.config.v1+json	/media-types/application/vnd.cncf.helm.config.v1+json
+application/vnd.codynamicslab.latch	/media-types/application/vnd.codynamicslab.latch
+application/vnd.codynamicslab.latchdoc	/media-types/application/vnd.codynamicslab.latchdoc
 application/vnd.coffeescript	/media-types/application/vnd.coffeescript
+application/vnd.colabox.fppd+json	/media-types/application/vnd.colabox.fppd+json
 application/vnd.collabio.xodocuments.document	/media-types/application/vnd.collabio.xodocuments.document
 application/vnd.collabio.xodocuments.document-template	/media-types/application/vnd.collabio.xodocuments.document-template
 application/vnd.collabio.xodocuments.presentation	/media-types/application/vnd.collabio.xodocuments.presentation
@@ -918,6 +928,7 @@ application/vnd.efi.iso	/media-types/application/vnd.efi.iso
 application/vnd.eln+zip	/media-types/application/vnd.eln+zip
 application/vnd.emclient.accessrequest+xml	/media-types/application/vnd.emclient.accessrequest+xml
 application/vnd.emilia.authorization-evidence-challenge+json	/media-types/application/vnd.emilia.authorization-evidence-challenge+json
+application/vnd.emirian.blueprint	/media-types/application/vnd.emirian.blueprint
 application/vnd.enliven	/media-types/application/vnd.enliven
 application/vnd.enphase.envoy	/media-types/application/vnd.enphase.envoy
 application/vnd.eprints.data+xml	/media-types/application/vnd.eprints.data+xml
@@ -954,6 +965,7 @@ application/vnd.etsi.tsl+xml	/media-types/application/vnd.etsi.tsl+xml
 application/vnd.etsi.tsl.der	/media-types/application/vnd.etsi.tsl.der
 application/vnd.eu.kasparian.car+json	/media-types/application/vnd.eu.kasparian.car+json
 application/vnd.eudora.data	/media-types/application/vnd.eudora.data
+application/vnd.evdelion.utlagg+json	/media-types/application/vnd.evdelion.utlagg+json
 application/vnd.evolv.ecig.profile	/media-types/application/vnd.evolv.ecig.profile
 application/vnd.evolv.ecig.settings	/media-types/application/vnd.evolv.ecig.settings
 application/vnd.evolv.ecig.theme	/media-types/application/vnd.evolv.ecig.theme
@@ -1032,6 +1044,7 @@ application/vnd.geometry-explorer	/media-types/application/vnd.geometry-explorer
 application/vnd.geonext	/media-types/application/vnd.geonext
 application/vnd.geoplan	/media-types/application/vnd.geoplan
 application/vnd.geospace	/media-types/application/vnd.geospace
+application/vnd.geovirtuallis.geov+zip	/media-types/application/vnd.geovirtuallis.geov+zip
 application/vnd.gerber	/media-types/application/vnd.gerber
 application/vnd.globalplatform.card-content-mgt	/media-types/application/vnd.globalplatform.card-content-mgt
 application/vnd.globalplatform.card-content-mgt-response	/media-types/application/vnd.globalplatform.card-content-mgt-response
@@ -1088,7 +1101,9 @@ application/vnd.ibm.MiniPay	/media-types/application/vnd.ibm.MiniPay
 application/vnd.ibm.modcap	/media-types/application/vnd.ibm.modcap
 application/vnd.ibm.rights-management	/media-types/application/vnd.ibm.rights-management
 application/vnd.ibm.secure-container	/media-types/application/vnd.ibm.secure-container
+application/vnd.ibus+json	/media-types/application/vnd.ibus+json
 application/vnd.iccprofile	/media-types/application/vnd.iccprofile
+application/vnd.idop+zip	/media-types/application/vnd.idop+zip
 application/vnd.ieee.1905	/media-types/application/vnd.ieee.1905
 application/vnd.igloader	/media-types/application/vnd.igloader
 application/vnd.imagemeter.folder+zip	/media-types/application/vnd.imagemeter.folder+zip
@@ -1146,6 +1161,7 @@ application/vnd.jcp.javame.midlet-rms	/media-types/application/vnd.jcp.javame.mi
 application/vnd.jisp	/media-types/application/vnd.jisp
 application/vnd.joost.joda-archive	/media-types/application/vnd.joost.joda-archive
 application/vnd.jsk.isdn-ngn	/media-types/application/vnd.jsk.isdn-ngn
+application/vnd.jupiter.jdx+json	/media-types/application/vnd.jupiter.jdx+json
 application/vnd.jupyter	/media-types/application/vnd.jupyter
 application/vnd.kahootz	/media-types/application/vnd.kahootz
 application/vnd.kde.karbon	/media-types/application/vnd.kde.karbon
@@ -1165,6 +1181,7 @@ application/vnd.Kinar	/media-types/application/vnd.Kinar
 application/vnd.klypix+zip	/media-types/application/vnd.klypix+zip
 application/vnd.koan	/media-types/application/vnd.koan
 application/vnd.kodak-descriptor	/media-types/application/vnd.kodak-descriptor
+application/vnd.krypteon.krpt	/media-types/application/vnd.krypteon.krpt
 application/vnd.las	/media-types/application/vnd.las
 application/vnd.las.las+json	/media-types/application/vnd.las.las+json
 application/vnd.las.las+xml	/media-types/application/vnd.las.las+xml
@@ -1197,6 +1214,7 @@ application/vnd.marlin.drm.mdcf	/media-types/application/vnd.marlin.drm.mdcf
 application/vnd.mason+json	/media-types/application/vnd.mason+json
 application/vnd.maxar.archive.3tz+zip	/media-types/application/vnd.maxar.archive.3tz+zip
 application/vnd.maxmind.maxmind-db	/media-types/application/vnd.maxmind.maxmind-db
+application/vnd.mcap	/media-types/application/vnd.mcap
 application/vnd.mcd	/media-types/application/vnd.mcd
 application/vnd.mdl	/media-types/application/vnd.mdl
 application/vnd.mdl-mbsdf	/media-types/application/vnd.mdl-mbsdf
@@ -1298,6 +1316,8 @@ application/vnd.nebumind.line	/media-types/application/vnd.nebumind.line
 application/vnd.nervana	/media-types/application/vnd.nervana
 application/vnd.netfpx	/media-types/application/vnd.netfpx
 application/vnd.neurolanguage.nlu	/media-types/application/vnd.neurolanguage.nlu
+application/vnd.ngdtuanh.abook+zip	/media-types/application/vnd.ngdtuanh.abook+zip
+application/vnd.ngdtuanh.abookproj+zip	/media-types/application/vnd.ngdtuanh.abookproj+zip
 application/vnd.nila.protobuf-bundle+zip	/media-types/application/vnd.nila.protobuf-bundle+zip
 application/vnd.nimn	/media-types/application/vnd.nimn
 application/vnd.nintendo.nitro.rom	/media-types/application/vnd.nintendo.nitro.rom
@@ -1521,6 +1541,8 @@ application/vnd.patentdive	/media-types/application/vnd.patentdive
 application/vnd.patientecommsdoc	/media-types/application/vnd.patientecommsdoc
 application/vnd.pawaafile	/media-types/application/vnd.pawaafile
 application/vnd.pcos	/media-types/application/vnd.pcos
+application/vnd.pebblestream.psosf+zip	/media-types/application/vnd.pebblestream.psosf+zip
+application/vnd.penguin-pn.theuip	/media-types/application/vnd.penguin-pn.theuip
 application/vnd.pg.format	/media-types/application/vnd.pg.format
 application/vnd.pg.osasli	/media-types/application/vnd.pg.osasli
 application/vnd.phbk+xml	/media-types/application/vnd.phbk+xml
@@ -1552,6 +1574,7 @@ application/vnd.pwg-multiplexed	/media-types/application/vnd.pwg-multiplexed
 application/vnd.pwg-xhtml-print+xml	/media-types/application/vnd.pwg-xhtml-print+xml
 application/vnd.pyon+json	/media-types/application/vnd.pyon+json
 application/vnd.qualcomm.brew-app-res	/media-types/application/vnd.qualcomm.brew-app-res
+application/vnd.quantumsequrity.qnsqy	/media-types/application/vnd.quantumsequrity.qnsqy
 application/vnd.quarantainenet	/media-types/application/vnd.quarantainenet
 application/vnd.Quark.QuarkXPress	/media-types/application/vnd.Quark.QuarkXPress
 application/vnd.quobject-quoxdocument	/media-types/application/vnd.quobject-quoxdocument
@@ -1732,6 +1755,7 @@ application/vnd.wfa.dpp	/media-types/application/vnd.wfa.dpp
 application/vnd.wfa.p2p	/media-types/application/vnd.wfa.p2p
 application/vnd.wfa.wsc	/media-types/application/vnd.wfa.wsc
 application/vnd.windows.devicepairing	/media-types/application/vnd.windows.devicepairing
+application/vnd.wiredwebservices.wws	/media-types/application/vnd.wiredwebservices.wws
 application/vnd.wmap	/media-types/application/vnd.wmap
 application/vnd.wmc	/media-types/application/vnd.wmc
 application/vnd.wmf.bootstrap	/media-types/application/vnd.wmf.bootstrap
@@ -1935,6 +1959,7 @@ audio/PCMA-WB	/media-types/audio/PCMA-WB
 audio/PCMU	/media-types/audio/PCMU
 audio/PCMU-WB	/media-types/audio/PCMU-WB
 audio/prs.aaud	/media-types/audio/prs.aaud
+audio/prs.elupon-eua	/media-types/audio/prs.elupon-eua
 audio/prs.sid	/media-types/audio/prs.sid
 audio/QCELP	/media-types/audio/QCELP
 audio/raptorfec	/media-types/audio/raptorfec
@@ -2040,6 +2065,7 @@ coaps+ws	/uri-schemes/coaps+ws
 com-eventbrite-attendee	/uri-schemes/com-eventbrite-attendee
 content	/uri-schemes/content
 content-type	/uri-schemes/content-type
+creduent	/uri-schemes/creduent
 crid	/uri-schemes/crid
 cstr	/uri-schemes/cstr
 cttps	/uri-schemes/cttps
@@ -2111,6 +2137,7 @@ grd	/uri-schemes/grd
 gsos	/uri-schemes/gsos
 gtalk	/uri-schemes/gtalk
 h323	/uri-schemes/h323
+haie	/uri-schemes/haie
 ham	/uri-schemes/ham
 haptics/hjif	/media-types/haptics/hjif
 haptics/hmpg	/media-types/haptics/hmpg
@@ -2193,12 +2220,14 @@ image/vnd.djvu	/media-types/image/vnd.djvu
 image/vnd.dvb.subtitle	/media-types/image/vnd.dvb.subtitle
 image/vnd.dwg	/media-types/image/vnd.dwg
 image/vnd.dxf	/media-types/image/vnd.dxf
+image/vnd.fabrictd.fraw	/media-types/image/vnd.fabrictd.fraw
 image/vnd.fastbidsheet	/media-types/image/vnd.fastbidsheet
 image/vnd.fpx	/media-types/image/vnd.fpx
 image/vnd.fst	/media-types/image/vnd.fst
 image/vnd.fujixerox.edmics-mmr	/media-types/image/vnd.fujixerox.edmics-mmr
 image/vnd.fujixerox.edmics-rlc	/media-types/image/vnd.fujixerox.edmics-rlc
 image/vnd.globalgraphics.pgb	/media-types/image/vnd.globalgraphics.pgb
+image/vnd.imgformats.ssimf	/media-types/image/vnd.imgformats.ssimf
 image/vnd.microsoft.icon	/media-types/image/vnd.microsoft.icon
 image/vnd.mix	/media-types/image/vnd.mix
 image/vnd.mozilla.apng	/media-types/image/vnd.mozilla.apng
@@ -2262,6 +2291,7 @@ mailto	/uri-schemes/mailto
 maps	/uri-schemes/maps
 market	/uri-schemes/market
 matrix	/uri-schemes/matrix
+maya	/uri-schemes/maya
 mdoc	/uri-schemes/mdoc
 mdoc-openid4vp	/uri-schemes/mdoc-openid4vp
 message	/uri-schemes/message
@@ -2329,6 +2359,8 @@ model/vnd.mts	/media-types/model/vnd.mts
 model/vnd.opengex	/media-types/model/vnd.opengex
 model/vnd.parasolid.transmit.binary	/media-types/model/vnd.parasolid.transmit.binary
 model/vnd.parasolid.transmit.text	/media-types/model/vnd.parasolid.transmit.text
+model/vnd.pygrassreal.py3s	/media-types/model/vnd.pygrassreal.py3s
+model/vnd.pygrassreal.py4s	/media-types/model/vnd.pygrassreal.py4s
 model/vnd.pytha.pyox	/media-types/model/vnd.pytha.pyox
 model/vnd.rosette.annotated-data-model	/media-types/model/vnd.rosette.annotated-data-model
 model/vnd.sap.vds	/media-types/model/vnd.sap.vds
@@ -2350,6 +2382,7 @@ ms-access	/uri-schemes/ms-access
 ms-appinstaller	/uri-schemes/ms-appinstaller
 ms-browser-extension	/uri-schemes/ms-browser-extension
 ms-calculator	/uri-schemes/ms-calculator
+ms-clicktocommunicate	/uri-schemes/ms-clicktocommunicate
 ms-drive-to	/uri-schemes/ms-drive-to
 ms-enrollment	/uri-schemes/ms-enrollment
 ms-excel	/uri-schemes/ms-excel
@@ -2447,8 +2480,10 @@ musik	/uri-schemes/musik
 mvn	/uri-schemes/mvn
 mvrp	/uri-schemes/mvrp
 mvrps	/uri-schemes/mvrps
+myceta	/uri-schemes/myceta
 news	/uri-schemes/news
 nfs	/uri-schemes/nfs
+ngao	/uri-schemes/ngao
 ni	/uri-schemes/ni
 nih	/uri-schemes/nih
 nntp	/uri-schemes/nntp
@@ -2460,6 +2495,7 @@ ocf	/uri-schemes/ocf
 oid	/uri-schemes/oid
 onenote	/uri-schemes/onenote
 onenote-cmd	/uri-schemes/onenote-cmd
+op	/uri-schemes/op
 opaquelocktoken	/uri-schemes/opaquelocktoken
 openid	/uri-schemes/openid
 openpgp4fpr	/uri-schemes/openpgp4fpr
@@ -2473,6 +2509,7 @@ palm	/uri-schemes/palm
 paparazzi	/uri-schemes/paparazzi
 payment	/uri-schemes/payment
 payto	/uri-schemes/payto
+pbcp	/uri-schemes/pbcp
 pkcs11	/uri-schemes/pkcs11
 pkg	/uri-schemes/pkg
 platform	/uri-schemes/platform
@@ -2550,6 +2587,7 @@ teapots	/uri-schemes/teapots
 tel	/uri-schemes/tel
 teliaeid	/uri-schemes/teliaeid
 telnet	/uri-schemes/telnet
+terraid	/uri-schemes/terraid
 text/1d-interleaved-parityfec	/media-types/text/1d-interleaved-parityfec
 text/cache-manifest	/media-types/text/cache-manifest
 text/calendar	/media-types/text/calendar
@@ -2584,7 +2622,9 @@ text/plain	/media-types/text/plain
 text/provenance-notation	/media-types/text/provenance-notation
 text/prs.fallenstein.rst	/media-types/text/prs.fallenstein.rst
 text/prs.lines.tag	/media-types/text/prs.lines.tag
+text/prs.mtsv	/media-types/text/prs.mtsv
 text/prs.prop.logic	/media-types/text/prs.prop.logic
+text/prs.rowih	/media-types/text/prs.rowih
 text/prs.texi	/media-types/text/prs.texi
 text/qml	/media-types/text/qml
 text/raptorfec	/media-types/text/raptorfec
@@ -2621,6 +2661,7 @@ text/vnd.familysearch.gedcom	/media-types/text/vnd.familysearch.gedcom
 text/vnd.ficlab.flt	/media-types/text/vnd.ficlab.flt
 text/vnd.fly	/media-types/text/vnd.fly
 text/vnd.fmi.flexstor	/media-types/text/vnd.fmi.flexstor
+text/vnd.geml	/media-types/text/vnd.geml
 text/vnd.gist.mx	/media-types/text/vnd.gist.mx
 text/vnd.gml	/media-types/text/vnd.gml
 text/vnd.godot.gdscript	/media-types/text/vnd.godot.gdscript
@@ -2670,6 +2711,7 @@ turn	/uri-schemes/turn
 turns	/uri-schemes/turns
 tv	/uri-schemes/tv
 udp	/uri-schemes/udp
+una	/uri-schemes/una
 unreal	/uri-schemes/unreal
 upn	/uri-schemes/upn
 upt	/uri-schemes/upt
@@ -2785,6 +2827,7 @@ vnc	/uri-schemes/vnc
 vscode	/uri-schemes/vscode
 vscode-insiders	/uri-schemes/vscode-insiders
 vsls	/uri-schemes/vsls
+vtx	/uri-schemes/vtx
 w3	/uri-schemes/w3
 wais	/uri-schemes/wais
 wasm	/uri-schemes/wasm
@@ -2800,9 +2843,12 @@ ws	/uri-schemes/ws
 wss	/uri-schemes/wss
 wtai	/uri-schemes/wtai
 wyciwyg	/uri-schemes/wyciwyg
+xcobean	/uri-schemes/xcobean
+xcolink	/uri-schemes/xcolink
 xcompute	/uri-schemes/xcompute
 xcon	/uri-schemes/xcon
 xcon-userid	/uri-schemes/xcon-userid
+xcoswitch	/uri-schemes/xcoswitch
 xfire	/uri-schemes/xfire
 xftp	/uri-schemes/xftp
 xmlrpc.beep	/uri-schemes/xmlrpc.beep
@@ -2810,6 +2856,7 @@ xmlrpc.beeps	/uri-schemes/xmlrpc.beeps
 xmpp	/uri-schemes/xmpp
 xrcp	/uri-schemes/xrcp
 xri	/uri-schemes/xri
+xudanu	/uri-schemes/xudanu
 ymsgr	/uri-schemes/ymsgr
 z39.50	/uri-schemes/z39.50
 z39.50r	/uri-schemes/z39.50r
