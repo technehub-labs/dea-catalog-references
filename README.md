@@ -84,7 +84,7 @@ The URI-scheme mirror represents the IANA `uri-schemes-1` registry. It preserves
 
 ### ECF coordinates
 
-The ECF dataset is the Cartesian product of seven domains and seven lifecycle stages: 49 coordinates. The current domain vocabulary is:
+The ECF dataset is the Cartesian product of seven domains and seven lifecycle stages. Its coordinate set is derived from the authoritative matrix. The current domain vocabulary is:
 
 - Governance & Existence
 - Strategy & Direction
@@ -150,7 +150,7 @@ The production publication surface is available at [lists.technehub.com](https:/
 | Media-type record | `/media-types/{type}/{subtype}` | Human-readable record |
 | URI-scheme index | [/uri-schemes/](https://lists.technehub.com/uri-schemes/) | Browse URI schemes |
 | URI-scheme record | `/uri-schemes/{scheme}` | Human-readable record |
-| ECF coordinate index | [/ecf/](https://lists.technehub.com/ecf/) | Browse all 49 coordinates |
+| ECF coordinate index | [/ecf/](https://lists.technehub.com/ecf/) | Browse the coordinate matrix |
 | ECF coordinate record | `/ecf/{domain-token}/{stage-token}.html` | Human-readable coordinate |
 | Canonical path resolver | `/dea/{path}` | Resolve an enumerated media-type or URI-scheme path |
 | Resolver path catalogue | [/data/paths.tsv](https://lists.technehub.com/data/paths.tsv) | Download the machine lookup table |
@@ -160,7 +160,7 @@ Template paths above are documentation, not literal URLs. Use concrete values wh
 
 ### Resolver behaviour
 
-Path B-1 provides static compatibility shims for the 2,817 mirrored IANA records. Each shim uses a zero-delay HTML meta refresh and a canonical-link declaration to reach the corresponding human-readable record page. This is **not an HTTP 301 redirect** and should not be described or consumed as one.
+Path B-1 provides static compatibility shims for the mirrored IANA records. Each shim uses a zero-delay HTML meta refresh and a canonical-link declaration to reach the corresponding human-readable record page. This is **not an HTTP 301 redirect** and should not be described or consumed as one.
 
 The `data/paths.tsv` catalogue is the compact machine lookup surface for clients that need to map a canonical path to its publication target. It is generated from the JSON mirrors. The JSON mirrors remain the richer machine-readable data surfaces.
 
