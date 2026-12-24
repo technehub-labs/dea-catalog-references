@@ -110,7 +110,7 @@ The production publication surface is available at [lists.technehub.com](https:/
 
 | Interface | URL | Use |
 |---|---|---|
-| Registry landing page | [/] (https://lists.technehub.com/) | Entry point and navigation |
+| Registry landing page | [Registry landing page](https://lists.technehub.com/) | Entry point and navigation |
 | Health check | [/healthz](https://lists.technehub.com/healthz) | Static publication health check |
 | Media-type index | [/media-types/](https://lists.technehub.com/media-types/) | Browse the IANA media-type mirror |
 | Media-type listing by top-level type | `/media-types/by-type/{type}` | Browse one IANA top-level type |
