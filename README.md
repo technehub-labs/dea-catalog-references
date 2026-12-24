@@ -251,7 +251,7 @@ The build script regenerates the JSON mirrors, ECF coordinates, resolver catalog
 
 ### Continuous integration
 
-Two GitHub Actions workflows implement separate validation and publication responsibilities:
+Three GitHub Actions workflows implement validation, publication and operational freshness responsibilities:
 
 - `.github/workflows/validate-data.yml` runs for pull requests, pushes to `main` and manual dispatch. It generates publication HTML, runs the invariant validator, assembles and smoke-tests the Pages artifact, and applies the repository's content hygiene checks.
 - `.github/workflows/pages-build-deploy.yml` runs on pushes to `main` and manual dispatch. It generates and validates the publication, assembles `_site/`, uploads the Pages artifact and deploys it after the build job succeeds.
@@ -285,7 +285,10 @@ IANA registry cross-references can contain personal names. The parser replaces `
 .
 ├── .github/workflows/
 │   ├── validate-data.yml
-│   └── pages-build-deploy.yml
+│   ├── pages-build-deploy.yml
+│   └── upstream-freshness.yml
+├── config/
+│   └── freshness-policy.json
 ├── data/
 │   ├── media-types/iana-media-types.json
 │   ├── uri-schemes/iana-uri-schemes.json
@@ -310,6 +313,8 @@ IANA registry cross-references can contain personal names. The parser replaces `
 │   ├── build-html.py
 │   ├── _paths.py
 │   └── validate-data.py
+├── tests/
+│   └── test_freshness.py
 ├── index.html
 ├── healthz.html
 ├── licensing.html
