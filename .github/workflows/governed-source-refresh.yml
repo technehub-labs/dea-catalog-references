@@ -127,6 +127,3 @@ jobs:
             The baseline is accepted only when explicitly requested at dispatch and when every refreshed snapshot source digest matches its corresponding live source body. Review the attached workflow evidence before merging.
 
             Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          labels: |
-            data
-            governance
