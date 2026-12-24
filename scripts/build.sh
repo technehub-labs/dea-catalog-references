@@ -30,6 +30,10 @@ if [ "$#" -gt 0 ]; then
   done
 fi
 
+if [ "$DO_FETCH" != "1" ]; then
+  rm -f /tmp/opendea-source-observations.json
+fi
+
 mkdir -p data/media-types data/uri-schemes data/ecf-coordinates media-types/by-type uri-schemes ecf
 
 if [ "$DO_FETCH" = "1" ]; then
