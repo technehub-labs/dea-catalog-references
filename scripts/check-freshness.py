@@ -75,13 +75,13 @@ def evaluate(source, baseline, now, fetcher=_fetch, timeout=30):
                 result["freshness_status"] = "refresh_due"
             else:
                 result["freshness_status"] = "within_threshold"
+        else:
+            result["freshness_status"] = "snapshot_date_missing"
         result["snapshot_source_sha256"] = snapshot.get("source_sha256")
         if result["upstream_sha256"] and result["snapshot_source_sha256"]:
             result["source_alignment_status"] = "aligned" if result["upstream_sha256"] == result["snapshot_source_sha256"] else "snapshot_outdated"
         else:
             result["source_alignment_status"] = "unknown"
-        else:
-            result["freshness_status"] = "snapshot_date_missing"
     except Exception as exc:
         result["freshness_status"] = "snapshot_metadata_unavailable"
         result["error"] = (result["error"] + "; " if result["error"] else "") + f"{type(exc).__name__}: {exc}"
