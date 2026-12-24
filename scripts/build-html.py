@@ -75,16 +75,16 @@ def _html_doc(title: str, description: str, json_relpath: str, body: str) -> str
 """
 
 
-def _footer() -> str:
-    return """<footer>
+def _footer(snapshot_date: str) -> str:
+    return f"""<footer>
 <p>Hosted at <a href="https://lists.technehub.com/">lists.technehub.com</a>. License: MIT.</p>
-<p>Snapshot 2026-10-16 of the IANA registry.</p>
+<p>Snapshot {snapshot_date} of the IANA registry.</p>
 </footer>"""
 
 
 # --- media-type per-record ---------------------------------------------------
 
-def media_type_per_record(rec: dict) -> str:
+def media_type_per_record(rec: dict, snapshot_date: str) -> str:
     nm = html.escape(rec["name"])
     top = html.escape(rec["type"])
     sub = html.escape(rec["subtype"])
@@ -143,7 +143,7 @@ def media_type_per_record(rec: dict) -> str:
         f"</header>"
         f"<dl>{dl}</dl>"
         f"{refs_html}"
-        f"{_footer()}"
+        f"{_footer(snapshot_date)}"
     )
     return _html_doc(
         f"{rec['name']} - OpenDEA Reference Registry",
@@ -155,7 +155,7 @@ def media_type_per_record(rec: dict) -> str:
 
 # --- URI-scheme per-record ----------------------------------------------------
 
-def uri_scheme_per_record(rec: dict) -> str:
+def uri_scheme_per_record(rec: dict, snapshot_date: str) -> str:
     nm = rec["name"]
     nm_e = html.escape(nm)
     status = rec.get("status", "Provisional")
@@ -198,7 +198,7 @@ def uri_scheme_per_record(rec: dict) -> str:
         f"<dl>{dl}</dl>"
         f"{desc_html}"
         f"{refs_html}"
-        f"{_footer()}"
+        f"{_footer(snapshot_date)}"
     )
     return _html_doc(
         f"{nm} - OpenDEA Reference Registry",
@@ -210,7 +210,7 @@ def uri_scheme_per_record(rec: dict) -> str:
 
 # --- per-type index page (media types) ---------------------------------------
 
-def media_type_index_for_type(top: str, recs: list[dict]) -> str:
+def media_type_index_for_type(top: str, recs: list[dict], snapshot_date: str) -> str:
     rows = []
     for r in sorted(recs, key=lambda r: r["subtype"].lower()):
         sub = html.escape(r["subtype"])
@@ -235,11 +235,11 @@ def media_type_index_for_type(top: str, recs: list[dict]) -> str:
         f"</header>"
         f"<table><thead><tr><th>Subtype</th><th>Status</th><th>Annotation</th></tr></thead>"
         f"<tbody>{''.join(rows)}</tbody></table>"
-        f"{_footer()}"
+        f"{_footer(snapshot_date)}"
     )
     return _html_doc(
         f"{top} - OpenDEA Reference Registry",
-        f"Media types in the {top} top-level type (RFC 6838). {len(recs)} records in the 2026-10-16 snapshot.",
+        f"Media types in the {top} top-level type (RFC 6838). {len(recs)} records in the {snapshot_date} snapshot.",
         "/data/media-types/iana-media-types.json",
         body,
     )
@@ -249,6 +249,7 @@ def media_type_index_for_type(top: str, recs: list[dict]) -> str:
 
 def media_types_html() -> str:
     data = json.loads((ROOT / "data/media-types/iana-media-types.json").read_text())
+    snapshot_date = data.get("snapshot_date", "unknown")
     by_type: dict[str, list[dict]] = {}
     for r in data["records"]:
         by_type.setdefault(r["type"], []).append(r)
@@ -277,14 +278,14 @@ def media_types_html() -> str:
     body = (
         "<nav class=\"breadcrumb\"><a href=\"/\">Home</a> / Media Types</nav>"
         f"<header><h1>IANA Media Types</h1>"
-        f"<p>RFC 6838. Mirror of the IANA Media Types registry. {data['count']} records in the 2026-10-16 snapshot.</p>"
+        f"<p>RFC 6838. Mirror of the IANA Media Types registry. {data['count']} records in the {snapshot_date} snapshot.</p>"
         f"</header>"
         f"{''.join(sections)}"
-        f"{_footer()}"
+        f"{_footer(snapshot_date)}"
     )
     return _html_doc(
         "IANA Media Types - OpenDEA Reference Registry",
-        f"IANA Media Types registry (RFC 6838). {data['count']} records in the 2026-10-16 snapshot.",
+        f"IANA Media Types registry (RFC 6838). {data['count']} records in the {snapshot_date} snapshot.",
         "/data/media-types/iana-media-types.json",
         body,
     )
@@ -294,6 +295,7 @@ def media_types_html() -> str:
 
 def uri_schemes_html() -> str:
     data = json.loads((ROOT / "data/uri-schemes/iana-uri-schemes.json").read_text())
+    snapshot_date = data.get("snapshot_date", "unknown")
     rows = []
     for r in sorted(data["records"], key=lambda r: r["name"].lower()):
         nm = html.escape(r["name"])
@@ -311,15 +313,15 @@ def uri_schemes_html() -> str:
     body = (
         "<nav class=\"breadcrumb\"><a href=\"/\">Home</a> / URI Schemes</nav>"
         f"<header><h1>IANA URI Schemes</h1>"
-        f"<p>RFC 3986 / RFC 7595. Mirror of the IANA URI Schemes registry (uri-schemes-1). {data['count']} records in the 2026-10-16 snapshot.</p>"
+        f"<p>RFC 3986 / RFC 7595. Mirror of the IANA URI Schemes registry (uri-schemes-1). {data['count']} records in the {snapshot_date} snapshot.</p>"
         f"</header>"
         f"<table><thead><tr><th>Name</th><th>Status</th><th>Description</th><th>Annotation</th></tr></thead>"
         f"<tbody>{''.join(rows)}</tbody></table>"
-        f"{_footer()}"
+        f"{_footer(snapshot_date)}"
     )
     return _html_doc(
         "IANA URI Schemes - OpenDEA Reference Registry",
-        f"IANA URI Schemes registry (RFC 3986, RFC 7595). {data['count']} records in the 2026-10-16 snapshot.",
+        f"IANA URI Schemes registry (RFC 3986, RFC 7595). {data['count']} records in the {snapshot_date} snapshot.",
         "/data/uri-schemes/iana-uri-schemes.json",
         body,
     )
@@ -388,13 +390,13 @@ def main() -> None:
         top_dir = ROOT / "media-types" / top
         top_dir.mkdir(parents=True, exist_ok=True)
         for rec in recs:
-            _write_html(top_dir / f"{rec['subtype']}.html", media_type_per_record(rec))
+            _write_html(top_dir / f"{rec['subtype']}.html", media_type_per_record(rec, mt_data.get("snapshot_date", "unknown")))
             total_mt_records += 1
 
     by_type_dir = ROOT / "media-types" / "by-type"
     by_type_dir.mkdir(parents=True, exist_ok=True)
     for top, recs in by_type.items():
-        _write_html(by_type_dir / f"{top}.html", media_type_index_for_type(top, recs))
+        _write_html(by_type_dir / f"{top}.html", media_type_index_for_type(top, recs, mt_data.get("snapshot_date", "unknown")))
     print(
         f"wrote {total_mt_records} per-record media-type pages "
         f"({len(by_type)} per-type indices at /media-types/by-type/)"
@@ -404,7 +406,7 @@ def main() -> None:
     us_data = json.loads((ROOT / "data/uri-schemes/iana-uri-schemes.json").read_text())
     total_us_records = 0
     for rec in us_data["records"]:
-        _write_html(ROOT / "uri-schemes" / f"{rec['name']}.html", uri_scheme_per_record(rec))
+        _write_html(ROOT / "uri-schemes" / f"{rec['name']}.html", uri_scheme_per_record(rec, us_data.get("snapshot_date", "unknown")))
         total_us_records += 1
     print(f"wrote {total_us_records} per-record URI-scheme pages")
 
