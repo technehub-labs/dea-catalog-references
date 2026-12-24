@@ -22,6 +22,8 @@ from pathlib import Path
 
 NS = {"iana": "http://www.iana.org/assignments"}
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _source_metadata import snapshot_metadata
 
 
 # Personal-data hygiene: redact xref of type=person to a deterministic opaque
@@ -226,7 +228,7 @@ def main() -> None:
         "registry": "media-types",
         "registry_id": "media-types",
         "standard": "RFC 6838",
-        "snapshot_date": "2026-10-16",
+        **snapshot_metadata("iana-media-types", mt_path),
         "count": len(mt),
         "per_type_counts": dict(sorted(per_type.items())),
         "status_counts": dict(sorted(per_status.items())),
@@ -244,7 +246,7 @@ def main() -> None:
         "registry": "uri-schemes",
         "registry_id": "uri-schemes-1",
         "standard": "RFC 3986 / RFC 7595",
-        "snapshot_date": "2026-10-16",
+        **snapshot_metadata("iana-uri-schemes", us_path),
         "count": len(us),
         "status_counts": dict(sorted(per_status_us.items())),
         "records": us,
