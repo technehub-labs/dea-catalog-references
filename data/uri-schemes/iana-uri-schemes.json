@@ -3,13 +3,18 @@
   "registry": "uri-schemes",
   "registry_id": "uri-schemes-1",
   "standard": "RFC 3986 / RFC 7595",
-  "snapshot_date": "2026-10-16",
-  "count": 451,
+  "snapshot_date": "2026-12-24",
+  "source_observed_at": "2026-12-24T08:41:51Z",
+  "source_sha256": "57f7b0cbfd6cc796654850b8819f82be5f0b512f1fb0f09982f46a6ed69dd0a5",
+  "source_etag": null,
+  "source_last_modified": "Fri, 18 Dec 2026 23:31:31 GMT",
+  "count": 467,
   "status_counts": {
     "Historical": 18,
     "Permanent": 98,
-    "Provisional": 334,
-    "obsolete": 1
+    "Provisional": 349,
+    "obsolete": 1,
+    "provisional": 1
   },
   "records": [
     {
@@ -42,6 +47,27 @@
       ],
       "references_count_by_type": {
         "rfc": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "aauth",
+      "status": "provisional",
+      "type": "uri-scheme",
+      "description": "AAuth Protocol",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:7551d4"
+        },
+        {
+          "type": "uri",
+          "data": "https://openid.net/specs/aauth-protocol-1_0.html"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1,
+        "uri": 1
       }
     },
     {
@@ -1086,6 +1112,22 @@
         {
           "type": "person",
           "data": "redacted:person:a9561f"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "creduent",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "creduent",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:d4727f"
         }
       ],
       "references_count_by_type": {
@@ -2189,6 +2231,22 @@
     },
     {
       "registry": "uri-schemes",
+      "name": "haie",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "haie",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:0a233f"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
       "name": "ham",
       "status": "Provisional",
       "type": "uri-scheme",
@@ -2655,11 +2713,16 @@
       "references": [
         {
           "type": "draft",
-          "data": "draft-li-rttp-iqa-addressing-00"
+          "data": "draft-li-rttp-iqa-addressing-02"
+        },
+        {
+          "type": "uri",
+          "data": "https://iqa.org/URI/"
         }
       ],
       "references_count_by_type": {
-        "draft": 1
+        "draft": 1,
+        "uri": 1
       }
     },
     {
@@ -3176,6 +3239,22 @@
     },
     {
       "registry": "uri-schemes",
+      "name": "maya",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "maya",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:0defa9"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
       "name": "mdoc",
       "status": "Provisional",
       "type": "uri-scheme",
@@ -3444,6 +3523,22 @@
       "status": "Provisional",
       "type": "uri-scheme",
       "description": "ms-calculator",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:d3873d"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "ms-clicktocommunicate",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "ms-clicktocommunicate",
       "references": [
         {
           "type": "person",
@@ -4740,6 +4835,22 @@
     },
     {
       "registry": "uri-schemes",
+      "name": "myceta",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "myceta",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:a5ad82"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
       "name": "news",
       "status": "Permanent",
       "type": "uri-scheme",
@@ -4768,6 +4879,22 @@
       ],
       "references_count_by_type": {
         "rfc": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "ngao",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "ngao",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:31f779"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
       }
     },
     {
@@ -4950,6 +5077,22 @@
         {
           "type": "person",
           "data": "redacted:person:d3873d"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "op",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "op",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:dd4b24"
         }
       ],
       "references_count_by_type": {
@@ -5171,6 +5314,22 @@
       ],
       "references_count_by_type": {
         "rfc": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "pbcp",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "pbcp",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:f21b0a"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
       }
     },
     {
@@ -5602,11 +5761,16 @@
       "references": [
         {
           "type": "draft",
-          "data": "draft-li-rttp-iqa-addressing-00"
+          "data": "draft-li-rttp-iqa-addressing-02"
+        },
+        {
+          "type": "uri",
+          "data": "https://rttp.com/URI/"
         }
       ],
       "references_count_by_type": {
-        "draft": 1
+        "draft": 1,
+        "uri": 1
       }
     },
     {
@@ -6457,6 +6621,22 @@
     },
     {
       "registry": "uri-schemes",
+      "name": "terraid",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "terraid",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:a1d093"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
       "name": "tftp",
       "status": "Permanent",
       "type": "uri-scheme",
@@ -6657,6 +6837,22 @@
         {
           "type": "person",
           "data": "redacted:person:620ff7"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "una",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "una",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:9677f4"
         }
       ],
       "references_count_by_type": {
@@ -6980,6 +7176,27 @@
     },
     {
       "registry": "uri-schemes",
+      "name": "vtx",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "vtx",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:8c7302"
+        },
+        {
+          "type": "uri",
+          "data": "https://vtx.foundation/spec/v1/core/vtx-1-core-d03.pdf"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1,
+        "uri": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
       "name": "w3",
       "status": "Provisional",
       "type": "uri-scheme",
@@ -7224,6 +7441,38 @@
     },
     {
       "registry": "uri-schemes",
+      "name": "xcobean",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "xcobean",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:31f779"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "xcolink",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "xcolink",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:31f779"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
       "name": "xcompute",
       "status": "Provisional",
       "type": "uri-scheme",
@@ -7268,6 +7517,22 @@
       ],
       "references_count_by_type": {
         "rfc": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "xcoswitch",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "xcoswitch",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:31f779"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
       }
     },
     {
@@ -7376,6 +7641,22 @@
         {
           "type": "person",
           "data": "redacted:person:620ff7"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "uri-schemes",
+      "name": "xudanu",
+      "status": "Provisional",
+      "type": "uri-scheme",
+      "description": "xudanu",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:fffca5"
         }
       ],
       "references_count_by_type": {

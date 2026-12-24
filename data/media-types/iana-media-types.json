@@ -3,25 +3,29 @@
   "registry": "media-types",
   "registry_id": "media-types",
   "standard": "RFC 6838",
-  "snapshot_date": "2026-10-16",
-  "count": 2366,
+  "snapshot_date": "2026-12-24",
+  "source_observed_at": "2026-12-24T08:41:51Z",
+  "source_sha256": "ee8859a90d9154dfd3bd5eadfa7db8980fe594afaa393db9fc1933fc02d5ba79",
+  "source_etag": null,
+  "source_last_modified": "Wed, 23 Dec 2026 18:06:27 GMT",
+  "count": 2397,
   "per_type_counts": {
-    "application": 1812,
-    "audio": 165,
+    "application": 1835,
+    "audio": 166,
     "font": 6,
     "haptics": 3,
-    "image": 88,
+    "image": 90,
     "message": 27,
-    "model": 44,
+    "model": 46,
     "multipart": 17,
-    "text": 107,
+    "text": 110,
     "video": 97
   },
   "status_counts": {
     "deprecated": 8,
     "obsolete": 6,
     "obsoleted": 18,
-    "registered": 2334
+    "registered": 2365
   },
   "records": [
     {
@@ -160,7 +164,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:dc6f85"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -181,7 +185,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:dc6f85"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -1676,12 +1680,12 @@
       "template": "application/client-authentication+jwt",
       "references": [
         {
-          "type": "draft",
-          "data": "RFC-ietf-oauth-rfc7523bis-11"
+          "type": "rfc",
+          "data": "rfc10070"
         }
       ],
       "references_count_by_type": {
-        "draft": 1
+        "rfc": 1
       }
     },
     {
@@ -2461,6 +2465,23 @@
       ],
       "references_count_by_type": {
         "rfc": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/dc+sd-jwt",
+      "type": "application",
+      "subtype": "dc+sd-jwt",
+      "status": "registered",
+      "template": "application/dc+sd-jwt",
+      "references": [
+        {
+          "type": "draft",
+          "data": "RFC-ietf-oauth-sd-jwt-vc-28"
+        }
+      ],
+      "references_count_by_type": {
+        "draft": 1
       }
     },
     {
@@ -7225,6 +7246,23 @@
     },
     {
       "registry": "media-types",
+      "name": "application/prs.ktb+zip",
+      "type": "application",
+      "subtype": "prs.ktb+zip",
+      "status": "registered",
+      "template": "application/prs.ktb+zip",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:edad75"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/prs.mayfile",
       "type": "application",
       "subtype": "prs.mayfile",
@@ -7336,6 +7374,23 @@
         {
           "type": "person",
           "data": "redacted:person:eea4f2"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/prs.zbook",
+      "type": "application",
+      "subtype": "prs.zbook",
+      "status": "registered",
+      "template": "application/prs.zbook",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:d121f3"
         }
       ],
       "references_count_by_type": {
@@ -7725,6 +7780,23 @@
       ],
       "references_count_by_type": {
         "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/rpki-aspa",
+      "type": "application",
+      "subtype": "rpki-aspa",
+      "status": "registered",
+      "template": "application/rpki-aspa",
+      "references": [
+        {
+          "type": "draft",
+          "data": "RFC-ietf-sidrops-aspa-profile-34"
+        }
+      ],
+      "references_count_by_type": {
+        "draft": 1
       }
     },
     {
@@ -10377,7 +10449,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:a01bba"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10394,7 +10466,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:a01bba"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10428,7 +10500,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:a01bba"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10466,7 +10538,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:7c5677"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10601,7 +10673,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:2ff813"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10618,7 +10690,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:25d2d2"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10656,7 +10728,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:6978fc"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10694,7 +10766,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:7c5677"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10711,7 +10783,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:e775b9"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10762,7 +10834,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:121384"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10796,7 +10868,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:121384"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -10966,7 +11038,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:121384"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11172,7 +11244,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:121384"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11278,7 +11350,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:6978fc"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11299,7 +11371,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:78b915"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11392,7 +11464,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:6978fc"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11460,7 +11532,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:6f5e43"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11481,7 +11553,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:1c7bb8"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11519,7 +11591,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:1c7bb8"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11540,7 +11612,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:1c7bb8"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11578,7 +11650,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:1c7bb8"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11629,7 +11701,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:6f5e43"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11650,7 +11722,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:1c7bb8"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11667,7 +11739,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:6f5e43"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11786,7 +11858,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:b3cb5f"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11807,7 +11879,7 @@
         },
         {
           "type": "person",
-          "data": "redacted:person:1c7bb8"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11824,7 +11896,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:13dc83"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11841,7 +11913,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:13dc83"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -11858,7 +11930,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:13dc83"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -13305,6 +13377,23 @@
     },
     {
       "registry": "media-types",
+      "name": "application/vnd.BCG.TrustDeclaration",
+      "type": "application",
+      "subtype": "vnd.BCG.TrustDeclaration",
+      "status": "registered",
+      "template": "application/vnd.BCG.TrustDeclaration",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:83a6ac"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/vnd.bekitzur-stech+json",
       "type": "application",
       "subtype": "vnd.bekitzur-stech+json",
@@ -13577,6 +13666,23 @@
         {
           "type": "person",
           "data": "redacted:person:bcea87"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.c3voc.schedule+json",
+      "type": "application",
+      "subtype": "vnd.c3voc.schedule+json",
+      "status": "registered",
+      "template": "application/vnd.c3voc.schedule+json",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:ac4814"
         }
       ],
       "references_count_by_type": {
@@ -14027,6 +14133,40 @@
     },
     {
       "registry": "media-types",
+      "name": "application/vnd.codynamicslab.latch",
+      "type": "application",
+      "subtype": "vnd.codynamicslab.latch",
+      "status": "registered",
+      "template": "application/vnd.codynamicslab.latch",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:4db65a"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.codynamicslab.latchdoc",
+      "type": "application",
+      "subtype": "vnd.codynamicslab.latchdoc",
+      "status": "registered",
+      "template": "application/vnd.codynamicslab.latchdoc",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:4db65a"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/vnd.coffeescript",
       "type": "application",
       "subtype": "vnd.coffeescript",
@@ -14036,6 +14176,23 @@
         {
           "type": "person",
           "data": "redacted:person:0e823f"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.colabox.fppd+json",
+      "type": "application",
+      "subtype": "vnd.colabox.fppd+json",
+      "status": "registered",
+      "template": "application/vnd.colabox.fppd+json",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:edaa4c"
         }
       ],
       "references_count_by_type": {
@@ -16032,6 +16189,23 @@
     },
     {
       "registry": "media-types",
+      "name": "application/vnd.emirian.blueprint",
+      "type": "application",
+      "subtype": "vnd.emirian.blueprint",
+      "status": "registered",
+      "template": "application/vnd.emirian.blueprint",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:4770b2"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/vnd.enliven",
       "type": "application",
       "subtype": "vnd.enliven",
@@ -16644,6 +16818,23 @@
         {
           "type": "person",
           "data": "redacted:person:f3b3a3"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.evdelion.utlagg+json",
+      "type": "application",
+      "subtype": "vnd.evdelion.utlagg+json",
+      "status": "registered",
+      "template": "application/vnd.evdelion.utlagg+json",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:8b1d3b"
         }
       ],
       "references_count_by_type": {
@@ -18011,6 +18202,23 @@
     },
     {
       "registry": "media-types",
+      "name": "application/vnd.geovirtuallis.geov+zip",
+      "type": "application",
+      "subtype": "vnd.geovirtuallis.geov+zip",
+      "status": "registered",
+      "template": "application/vnd.geovirtuallis.geov+zip",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:ddf223"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/vnd.gerber",
       "type": "application",
       "subtype": "vnd.gerber",
@@ -18969,6 +19177,23 @@
     },
     {
       "registry": "media-types",
+      "name": "application/vnd.ibus+json",
+      "type": "application",
+      "subtype": "vnd.ibus+json",
+      "status": "registered",
+      "template": "application/vnd.ibus+json",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:f58fe4"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/vnd.iccprofile",
       "type": "application",
       "subtype": "vnd.iccprofile",
@@ -18978,6 +19203,23 @@
         {
           "type": "person",
           "data": "redacted:person:ecae6d"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.idop+zip",
+      "type": "application",
+      "subtype": "vnd.idop+zip",
+      "status": "registered",
+      "template": "application/vnd.idop+zip",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:5d00e7"
         }
       ],
       "references_count_by_type": {
@@ -19957,6 +20199,23 @@
     },
     {
       "registry": "media-types",
+      "name": "application/vnd.jupiter.jdx+json",
+      "type": "application",
+      "subtype": "vnd.jupiter.jdx+json",
+      "status": "registered",
+      "template": "application/vnd.jupiter.jdx+json",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:35b2f4"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/vnd.jupyter",
       "type": "application",
       "subtype": "vnd.jupyter",
@@ -20272,6 +20531,23 @@
         {
           "type": "person",
           "data": "redacted:person:8b0531"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.krypteon.krpt",
+      "type": "application",
+      "subtype": "vnd.krypteon.krpt",
+      "status": "registered",
+      "template": "application/vnd.krypteon.krpt",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:4a878e"
         }
       ],
       "references_count_by_type": {
@@ -20824,6 +21100,23 @@
         {
           "type": "person",
           "data": "redacted:person:bfb354"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.mcap",
+      "type": "application",
+      "subtype": "vnd.mcap",
+      "status": "registered",
+      "template": "application/vnd.mcap",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:ae0972"
         }
       ],
       "references_count_by_type": {
@@ -22541,6 +22834,40 @@
         {
           "type": "person",
           "data": "redacted:person:e4af56"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.ngdtuanh.abook+zip",
+      "type": "application",
+      "subtype": "vnd.ngdtuanh.abook+zip",
+      "status": "registered",
+      "template": "application/vnd.ngdtuanh.abook+zip",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:778b22"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.ngdtuanh.abookproj+zip",
+      "type": "application",
+      "subtype": "vnd.ngdtuanh.abookproj+zip",
+      "status": "registered",
+      "template": "application/vnd.ngdtuanh.abookproj+zip",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:778b22"
         }
       ],
       "references_count_by_type": {
@@ -26547,6 +26874,40 @@
     },
     {
       "registry": "media-types",
+      "name": "application/vnd.pebblestream.psosf+zip",
+      "type": "application",
+      "subtype": "vnd.pebblestream.psosf+zip",
+      "status": "registered",
+      "template": "application/vnd.pebblestream.psosf+zip",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:9bad8c"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.penguin-pn.theuip",
+      "type": "application",
+      "subtype": "vnd.penguin-pn.theuip",
+      "status": "registered",
+      "template": "application/vnd.penguin-pn.theuip",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:53476c"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/vnd.pg.format",
       "type": "application",
       "subtype": "vnd.pg.format",
@@ -26899,7 +27260,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:d65989"
+          "data": "redacted:person:c65571"
         }
       ],
       "references_count_by_type": {
@@ -27070,6 +27431,23 @@
         {
           "type": "person",
           "data": "redacted:person:a4803e"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "application/vnd.quantumsequrity.qnsqy",
+      "type": "application",
+      "subtype": "vnd.quantumsequrity.qnsqy",
+      "status": "registered",
+      "template": "application/vnd.quantumsequrity.qnsqy",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:dea1ff"
         }
       ],
       "references_count_by_type": {
@@ -30174,6 +30552,23 @@
     },
     {
       "registry": "media-types",
+      "name": "application/vnd.wiredwebservices.wws",
+      "type": "application",
+      "subtype": "vnd.wiredwebservices.wws",
+      "status": "registered",
+      "template": "application/vnd.wiredwebservices.wws",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:9c4244"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "application/vnd.wmap",
       "type": "application",
       "subtype": "vnd.wmap",
@@ -30969,12 +31364,12 @@
       "template": "application/voucher-cms+json",
       "references": [
         {
-          "type": "rfc",
-          "data": "rfc8366"
+          "type": "draft",
+          "data": "RFC-ietf-anima-rfc8366bis-39"
         }
       ],
       "references_count_by_type": {
-        "rfc": 1
+        "draft": 1
       }
     },
     {
@@ -33615,6 +34010,23 @@
     },
     {
       "registry": "media-types",
+      "name": "audio/prs.elupon-eua",
+      "type": "audio",
+      "subtype": "prs.elupon-eua",
+      "status": "registered",
+      "template": "audio/prs.elupon-eua",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:4db151"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "audio/prs.sid",
       "type": "audio",
       "subtype": "prs.sid",
@@ -34132,7 +34544,7 @@
       "references": [
         {
           "type": "person",
-          "data": "redacted:person:eacaaa"
+          "data": "redacted:person:508a9f"
         }
       ],
       "references_count_by_type": {
@@ -36204,6 +36616,23 @@
     },
     {
       "registry": "media-types",
+      "name": "image/vnd.fabrictd.fraw",
+      "type": "image",
+      "subtype": "vnd.fabrictd.fraw",
+      "status": "registered",
+      "template": "image/vnd.fabrictd.fraw",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:878c5d"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "image/vnd.fastbidsheet",
       "type": "image",
       "subtype": "vnd.fastbidsheet",
@@ -36298,6 +36727,23 @@
         {
           "type": "person",
           "data": "redacted:person:2509c0"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "image/vnd.imgformats.ssimf",
+      "type": "image",
+      "subtype": "vnd.imgformats.ssimf",
+      "status": "registered",
+      "template": "image/vnd.imgformats.ssimf",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:f29348"
         }
       ],
       "references_count_by_type": {
@@ -37772,6 +38218,40 @@
     },
     {
       "registry": "media-types",
+      "name": "model/vnd.pygrassreal.py3s",
+      "type": "model",
+      "subtype": "vnd.pygrassreal.py3s",
+      "status": "registered",
+      "template": "model/vnd.pygrassreal.py3s",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:7a1582"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "model/vnd.pygrassreal.py4s",
+      "type": "model",
+      "subtype": "vnd.pygrassreal.py4s",
+      "status": "registered",
+      "template": "model/vnd.pygrassreal.py4s",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:7a1582"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "model/vnd.pytha.pyox",
       "type": "model",
       "subtype": "vnd.pytha.pyox",
@@ -38948,6 +39428,23 @@
     },
     {
       "registry": "media-types",
+      "name": "text/prs.mtsv",
+      "type": "text",
+      "subtype": "prs.mtsv",
+      "status": "registered",
+      "template": "text/prs.mtsv",
+      "references": [
+        {
+          "type": "draft",
+          "data": "draft-demosra-mtsv-01"
+        }
+      ],
+      "references_count_by_type": {
+        "draft": 1
+      }
+    },
+    {
+      "registry": "media-types",
       "name": "text/prs.prop.logic",
       "type": "text",
       "subtype": "prs.prop.logic",
@@ -38957,6 +39454,23 @@
         {
           "type": "person",
           "data": "redacted:person:ecb1c3"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "text/prs.rowih",
+      "type": "text",
+      "subtype": "prs.rowih",
+      "status": "registered",
+      "template": "text/prs.rowih",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:7c41c6"
         }
       ],
       "references_count_by_type": {
@@ -39598,6 +40112,23 @@
         {
           "type": "person",
           "data": "redacted:person:f7c65d"
+        }
+      ],
+      "references_count_by_type": {
+        "person": 1
+      }
+    },
+    {
+      "registry": "media-types",
+      "name": "text/vnd.geml",
+      "type": "text",
+      "subtype": "vnd.geml",
+      "status": "registered",
+      "template": "text/vnd.geml",
+      "references": [
+        {
+          "type": "person",
+          "data": "redacted:person:73004b"
         }
       ],
       "references_count_by_type": {
