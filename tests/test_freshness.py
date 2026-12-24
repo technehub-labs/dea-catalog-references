@@ -1,4 +1,5 @@
 import hashlib
+import importlib.util
 import sys
 import unittest
 import json
@@ -7,8 +8,11 @@ from unittest.mock import patch
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from check_freshness import evaluate
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "check-freshness.py"
+SPEC = importlib.util.spec_from_file_location("check_freshness", SCRIPT_PATH)
+check_freshness = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(check_freshness)
+evaluate = check_freshness.evaluate
 
 class FreshnessEvaluationTests(unittest.TestCase):
     def setUp(self):
@@ -55,7 +59,7 @@ class FreshnessEvaluationTests(unittest.TestCase):
             snapshot = Path(tmp) / self.source["snapshot_path"]
             snapshot.parent.mkdir(parents=True)
             snapshot.write_text(json.dumps({"snapshot_date":"2026-12-01","source_sha256":"b"*64}))
-            with patch("check_freshness.ROOT", Path(tmp)):
+            with patch.object(check_freshness, "ROOT", Path(tmp)):
                 result = evaluate(self.source, {"sha256":digest}, self.now, self.fetcher())
         self.assertEqual(result["source_alignment_status"], "snapshot_outdated")
 
