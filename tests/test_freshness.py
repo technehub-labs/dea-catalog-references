@@ -1,0 +1,48 @@
+import hashlib
+import sys
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from check_freshness import evaluate
+
+class FreshnessEvaluationTests(unittest.TestCase):
+    def setUp(self):
+        self.source = {"id":"fixture","name":"Fixture","url":"https://example.test/data",
+            "snapshot_path":"data/media-types/iana-media-types.json","refresh_cadence_days":7,"stale_after_days":45}
+        self.now = datetime(2026, 12, 24, tzinfo=timezone.utc)
+
+    def fetcher(self, status=200, body=b"upstream", headers=None):
+        return lambda *args: (status, body, headers or {})
+
+    def test_changed_digest(self):
+        result = evaluate(self.source, {"sha256":"a"*64,"etag":'"v1"'}, self.now,
+                          self.fetcher(headers={"ETag":'"v2"'}))
+        self.assertEqual(result["change_status"], "changed")
+
+    def test_unchanged_digest_without_http_validators(self):
+        digest = hashlib.sha256(b"upstream").hexdigest()
+        result = evaluate(self.source, {"sha256":digest}, self.now, self.fetcher())
+        self.assertEqual(result["change_status"], "unchanged")
+        self.assertIsNone(result["etag"])
+        self.assertIsNone(result["last_modified"])
+
+    def test_missing_baseline(self):
+        result = evaluate(self.source, {}, self.now, self.fetcher())
+        self.assertEqual(result["change_status"], "baseline_missing")
+
+    def test_fetch_failure(self):
+        def fail(*args):
+            raise TimeoutError("timed out")
+        result = evaluate(self.source, {"sha256":"a"*64}, self.now, fail)
+        self.assertEqual(result["change_status"], "fetch_failed")
+        self.assertIn("timed out", result["error"])
+
+    def test_stale_snapshot(self):
+        result = evaluate(self.source, {}, self.now, self.fetcher())
+        self.assertEqual(result["freshness_status"], "stale")
+        self.assertGreater(result["snapshot_age_days"], 45)
+
+if __name__ == "__main__":
+    unittest.main()
