@@ -4,59 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenDEA Reference Registry</title>
-<meta name="description" content="OpenDEA reference registry: IANA media types (RFC 6838), IANA URI schemes (RFC 3986 / RFC 7595), and the ECF 7x7 coordinate enumeration.">
+<meta name="description" content="A governed reference-data service for IANA media types, IANA URI schemes and Enterprise Concept Framework coordinates.">
 <link rel="alternate" type="application/json" href="/data/index.json">
 <link rel="license" href="/licensing.html">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-  header h1 { margin-bottom: 0; }
-  header p.tag { margin-top: 0.25rem; color: #666; font-size: 0.95rem; }
-  nav ul { list-style: none; padding: 0; }
-  nav li { margin: 0.5rem 0; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
-  nav a { font-weight: 600; text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
-  nav small { color: #666; display: block; margin-top: 0.15rem; }
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #eee; color: #666; font-size: 0.85rem; }
-  code { background: #f4f4f4; padding: 0.1em 0.3em; border-radius: 0.2em; font-size: 0.9em; }
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17212b;background:#fff;--muted:#596775;--line:#dce3e8;--soft:#f5f7f8;--accent:#145b78}
+*{box-sizing:border-box}body{margin:0;line-height:1.55}.wrap{max-width:1040px;margin:auto;padding:34px 24px 56px}a{color:var(--accent)}.top{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;color:var(--muted);font-weight:700}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;letter-spacing:-.045em;max-width:850px;margin:.55rem 0 1rem}.lede{font-size:1.15rem;color:#43515d;max-width:760px}.hero{padding:46px 0 30px}.actions{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0}.actions a{font-weight:700}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 36px}.card{border:1px solid var(--line);border-radius:12px;padding:20px}.card h2{font-size:1.12rem;margin:0 0 6px}.card p{font-size:.92rem;color:var(--muted)}.section{border-top:1px solid var(--line);padding:26px 0}.section h2{font-size:1.35rem;margin:0 0 10px}.audiences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.audiences article{background:var(--soft);padding:16px;border-radius:10px}.audiences p{margin:.25rem 0;color:var(--muted)}.foot{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.88rem;margin-top:34px}@media(max-width:700px){.grid,.audiences{grid-template-columns:1fr}.wrap{padding:22px 16px 44px}.top{flex-direction:column}}
 </style>
 </head>
-<body>
-<header>
-<h1>OpenDEA Reference Registry</h1>
-<p class="tag">Mirrors of authoritative external registries + the Enterprise Concept Framework 7x7 matrix.</p>
-</header>
-
-<nav>
-<ul>
-<li>
-<a href="/media-types/">IANA Media Types</a>
-<small>RFC 6838. Mirror of the IANA Media Types registry. 2,305 records in the 2026-10-16 snapshot.</small>
-</li>
-<li>
-<a href="/uri-schemes/">IANA URI Schemes</a>
-<small>RFC 3986, RFC 7595. Mirror of the IANA URI Schemes registry (uri-schemes-1). 451 records in the 2026-10-16 snapshot.</small>
-</li>
-<li>
-<a href="/ecf/">Enterprise Concept Framework (ECF)</a>
-<small>7 x 7 coordinate enumeration from <code>technehub-labs/dea-metaframework/framework/matrix.md</code>. 49 coordinates.</small>
-</li>
-<li>
-<a href="/dea/">Path Resolver (/dea/&lt;path&gt;)</a>
-<small>Static dereferencing layer for canonical references. 2,817 paths enumerated in <a href="/data/paths.tsv"><code>data/paths.tsv</code></a>; redirects via <code>&lt;meta http-equiv=refresh&gt;</code>.</small>
-</li>
-<li>
-<a href="/licensing.html">Licensing &amp; LIA</a>
-<small>CC0 1.0 dataset (per the IANA + IETF Joint Statement of 2021-11-10) + the documented Legitimate-Interest Assessment for the personal-name redaction step.</small>
-</li>
-</ul>
-</nav>
-
-<footer>
-<p>Snapshot date: 2026-10-16. Build: <code>scripts/build.sh</code>. Hash audit: <a href="/data/SHA256SUMS"><code>data/SHA256SUMS</code></a>.</p>
-<p>Hosted at <a href="https://lists.technehub.com/">lists.technehub.com</a>. Source: <a href="https://github.com/technehub-labs/dea-catalog-references">github.com/technehub-labs/dea-catalog-references</a>. License: MIT.</p>
-<p>Datasets under <a href="https://creativecommons.org/publicdomain/zero/1.0/legalcode">CC0 1.0</a> per the <a href="https://www.iana.org/help/licensing-terms">IANA Joint Statement</a>; full breakdown and the <a href="/licensing.html">LIA</a>.</p>
-<p>Healthcheck: <a href="/healthz"><code>/healthz</code></a>.</p>
-</footer>
-</body>
-</html>
+<body><main class="wrap">
+<nav class="top" aria-label="Primary"><a href="/">OpenDEA Reference Registry</a><span><a href="https://github.com/technehub-labs/dea-catalog-references">Source repository</a> · <a href="/licensing.html">Licensing</a></span></nav>
+<header class="hero"><div class="eyebrow">OpenDEA supporting reference service</div><h1>Reliable reference lookups for enterprise architecture and integration</h1><p class="lede">The OpenDEA Reference Registry publishes read-only mirrors of selected IANA registries and the coordinate enumeration of the Enterprise Concept Framework. It gives people and systems a consistent way to identify, inspect and resolve common reference values.</p><div class="actions"><a href="/explore.html">Explore the registry and try a lookup →</a><a href="https://github.com/technehub-labs/dea-catalog-references/blob/main/README.md">Repository guide →</a></div></header>
+<section class="grid" aria-label="Published datasets">
+<article class="card"><div class="eyebrow">Standards registry</div><h2><a href="/media-types/">IANA media types</a></h2><p>Canonical content identifiers such as <code>application/json</code>, with status and source references.</p></article>
+<article class="card"><div class="eyebrow">Standards registry</div><h2><a href="/uri-schemes/">IANA URI schemes</a></h2><p>Registered URI schemes such as <code>https</code>, with status, description and references.</p></article>
+<article class="card"><div class="eyebrow">OpenDEA framework</div><h2><a href="/ecf/">ECF coordinates</a></h2><p>49 positions across seven enterprise domains and seven lifecycle stages, derived from dea-metaframework.</p></article>
+</section>
+<section class="section"><div class="eyebrow">Why it exists</div><h2>Consistent identifiers, clear authority</h2><p>Enterprise catalogues and integration records repeatedly need to identify content formats, URI schemes and framework positions. The registry makes those values discoverable through stable human-readable pages and machine-readable snapshots. It does not redefine IANA registrations, own ECF definitions or replace the canonical OpenDEA metamodel and domain catalogues.</p></section>
+<section class="section"><div class="eyebrow">Who uses it</div><h2>Entry points by role</h2><div class="audiences"><article><strong>Business and enterprise architects</strong><p>Understand where reference values fit, inspect ECF positions and use consistent terms in architecture artefacts.</p></article><article><strong>Developers and integration architects</strong><p>Resolve canonical identifiers, consume JSON snapshots and verify URI schemes and media types.</p></article><article><strong>Data and platform engineers</strong><p>Use reproducible snapshots, provenance, checksums and validation gates in data and publication workflows.</p></article><article><strong>Governance and assurance</strong><p>Review source authority, licensing, change control, freshness evidence and publication behaviour.</p></article></div></section>
+<section class="section"><div class="eyebrow">Publication and assurance</div><h2>Maintained inputs, generated outputs</h2><p>Tracked JSON mirrors and scripts are validated before publication. Human-readable record pages, the ECF coordinate pages and static resolver shims are generated as part of the build. Operational freshness and validation state belong in generated evidence and workflows, not manually edited prose.</p><p><a href="/healthz">Publication health check</a> · <a href="/data/paths.tsv">Resolver path catalogue</a> · <a href="/data/SHA256SUMS">Dataset integrity manifest</a> · <a href="/licensing.html">Licensing and privacy summary</a></p></section>
+<footer class="foot"><p>Hosted at <a href="https://lists.technehub.com/">lists.technehub.com</a>. Source: <a href="https://github.com/technehub-labs/dea-catalog-references">technehub-labs/dea-catalog-references</a>. Code and documentation: MIT. IANA dataset terms and personal-data handling: see the <a href="/licensing.html">licensing summary</a>.</p></footer>
+</main></body></html>
