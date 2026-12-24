@@ -12,11 +12,13 @@ fetch() {
   local url="$1"
   local out="$2"
   echo "fetching $url -> $out"
-  curl -sSfL --retry 3 --retry-delay 2 -o "$out" "$url"
+  curl -sSfL --retry 3 --retry-delay 2 -D "${out}.headers" -o "$out" "$url"
 }
 
 fetch https://www.iana.org/assignments/media-types/media-types.xml   /tmp/iana-media-types.xml
 fetch https://www.iana.org/assignments/uri-schemes/uri-schemes.xml   /tmp/iana-uri-schemes.xml
 fetch https://raw.githubusercontent.com/technehub-labs/dea-metaframework/main/framework/matrix.md /tmp/ecf-matrix.md
+
+python3 scripts/capture-source-observations.py
 
 echo "fetch complete"

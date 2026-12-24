@@ -1,0 +1,23 @@
+{
+  "baseline_version": "1.0.0",
+  "sources": {
+    "iana-media-types": {
+      "sha256": null,
+      "etag": null,
+      "last_modified": null,
+      "accepted_at": null
+    },
+    "iana-uri-schemes": {
+      "sha256": null,
+      "etag": null,
+      "last_modified": null,
+      "accepted_at": null
+    },
+    "ecf-matrix": {
+      "sha256": null,
+      "etag": null,
+      "last_modified": null,
+      "accepted_at": null
+    }
+  }
+}
