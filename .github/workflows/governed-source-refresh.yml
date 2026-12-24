@@ -107,10 +107,6 @@ jobs:
           delete-branch: false
           add-paths: |
             data/
-            media-types/
-            uri-schemes/
-            ecf/
-            dea/
           commit-message: "data: refresh governed upstream reference snapshots"
           title: "data: refresh governed upstream reference snapshots"
           body: |
