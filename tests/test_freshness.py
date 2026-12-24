@@ -64,7 +64,12 @@ class FreshnessEvaluationTests(unittest.TestCase):
         self.assertEqual(result["source_alignment_status"], "snapshot_outdated")
 
     def test_stale_snapshot(self):
-        result = evaluate(self.source, {}, self.now, self.fetcher())
+        with tempfile.TemporaryDirectory() as tmp:
+            snapshot = Path(tmp) / self.source["snapshot_path"]
+            snapshot.parent.mkdir(parents=True)
+            snapshot.write_text(json.dumps({"snapshot_date": "2026-10-01"}))
+            with patch.object(check_freshness, "ROOT", Path(tmp)):
+                result = evaluate(self.source, {}, self.now, self.fetcher())
         self.assertEqual(result["freshness_status"], "stale")
         self.assertGreater(result["snapshot_age_days"], 45)
 
