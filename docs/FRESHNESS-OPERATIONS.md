@@ -45,16 +45,20 @@ An offline build does not stamp the current date onto old cached source files. I
 
 The freshness workflow has read-only repository content permissions. It does not update tracked JSON, checksums, parser outputs or the baseline. If a source changes, the snapshot is stale, the baseline has not been accepted or a fetch fails, it opens one deduplicated review issue and publishes the report.
 
-The refresh process is:
+The preferred execution path is the GitHub Actions workflow `.github/workflows/governed-source-refresh.yml`, manually dispatched from `main` through **Actions → Governed source refresh → Run workflow**. It runs in a hosted runner and retains a 90-day evidence artifact, including fetched source inputs, observations, generated snapshots and execution metadata.
 
-1. Review the report and source authority.
-2. Run ./scripts/build.sh --fetch to retrieve and regenerate the snapshots.
-3. Review the generated data, source metadata, count changes, personal-data redaction, resolver paths and checksums.
-4. Run python3 scripts/validate-data.py and the full test suite.
-5. Submit the snapshot changes in a pull request.
-6. Only after the snapshot source hashes match the currently observed upstream bodies, run python3 scripts/check-freshness.py --accept-baseline and include the resulting data/freshness-baseline.json change in the same reviewed pull request.
+The workflow performs these operations in order:
 
-The --accept-baseline operation refuses to accept a source digest unless the corresponding generated snapshot records the exact same source digest. This prevents accepting an upstream change while leaving the published snapshot behind.
+1. Fetch the authoritative IANA XML registries and ECF matrix, and capture source retrieval evidence.
+2. Regenerate the JSON snapshots, publication HTML and checksum manifest.
+3. Run the unit tests, registry invariant validator and patch-hygiene check.
+4. Observe the refreshed snapshots against the live upstream sources.
+5. Optionally accept the source baseline only when the maintainer explicitly selects the `accept_baseline` dispatch input and all snapshot digests match the live source bodies.
+6. If all required steps pass, create or update a pull request containing the generated changes. The workflow does not push directly to `main`.
+
+For the initial unbaselined refresh, dispatch with `accept_baseline=false`. Review and merge the snapshot refresh PR first. Then dispatch the workflow again with `accept_baseline=true`; the workflow refetches and rebuilds the sources, verifies exact digest alignment, and proposes a separate baseline PR. If upstream record counts or other invariants have changed, validation fails and no refresh PR is created. The 90-day artifact preserves the fetched source inputs and generated evidence so the discrepancy can be reviewed. Update invariant expectations only through a separately reviewed implementation change after examining the upstream differences.
+
+The `--accept-baseline` operation refuses to accept a source digest unless the corresponding generated snapshot records the exact same source digest. This prevents accepting an upstream change while leaving the published snapshot behind. The scheduled freshness observer remains read-only and does not invoke this workflow.
 
 ## Failure interpretation
 
