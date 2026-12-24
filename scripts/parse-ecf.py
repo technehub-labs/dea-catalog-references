@@ -72,7 +72,7 @@ def parse(md_path: str = "/tmp/ecf-matrix.md") -> dict:
     return {
         "source": "technehub-labs/dea-metaframework/framework/matrix.md",
         "standard": "ECF (Enterprise Concept Framework)",
-        "snapshot_date": "2026-10-16",
+        
         "domains": domains,
         "stages": stages,
         "count": len(coordinates),
@@ -82,7 +82,12 @@ def parse(md_path: str = "/tmp/ecf-matrix.md") -> dict:
 
 def main() -> None:
     out = parse()
-    (ROOT / "data/ecf-coordinates/coordinates.json").write_text(json.dumps(out, indent=2))
+    output_path = ROOT / "data/ecf-coordinates/coordinates.json"
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from _source_metadata import snapshot_metadata
+    out.update(snapshot_metadata("ecf-matrix", output_path))
+    output_path.write_text(json.dumps(out, indent=2))
     print(
         f"wrote {out['count']} coordinates across {len(out['domains'])} domains x {len(out['stages'])} stages"
     )
