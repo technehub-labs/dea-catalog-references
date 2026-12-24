@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registry explorer | OpenDEA Reference Registry</title>
+<meta name="description" content="Explore the OpenDEA Reference Registry, its source authorities, datasets, resolution paths and practical lookup examples.">
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#17212b;background:#fff;font-synthesis:none;--ink:#17212b;--muted:#596775;--line:#dce3e8;--soft:#f5f7f8;--accent:#145b78;--accent-soft:#eaf3f6;--radius:12px}
+*{box-sizing:border-box}body{margin:0;line-height:1.55}a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:28px 24px 64px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}.top a{text-decoration:none;font-weight:650}.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.04em;margin:.45rem 0 1rem;max-width:800px}h2{font-size:1.35rem;letter-spacing:-.02em;margin:0 0 12px}h3{font-size:1rem;margin:0 0 6px}p{margin:.35rem 0 .8rem}.lede{font-size:1.12rem;color:#43515d;max-width:760px}.hero{padding:42px 0 26px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.panel,.dataset,.step{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fff}.panel p,.dataset p,.step p{color:var(--muted);font-size:.92rem}.metric{font-size:1.8rem;font-weight:700;letter-spacing:-.04em}.muted{color:var(--muted)}.section{margin:42px 0}.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}.step{position:relative;min-height:132px}.step strong{display:block;margin-bottom:7px}.step small{display:block;color:var(--muted)}.step button{display:block;width:100%;height:100%;text-align:left;background:none;border:0;padding:0;color:inherit}.step[aria-current=true]{border-color:var(--accent);background:var(--accent-soft)}.detail{border-left:3px solid var(--accent);background:var(--soft);padding:16px 18px;margin-top:12px;border-radius:0 var(--radius) var(--radius) 0;min-height:90px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);border-radius:999px;background:#fff;padding:8px 14px;color:var(--ink)}.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.lookup{background:var(--soft);padding:20px;border-radius:var(--radius);border:1px solid var(--line)}label{display:block;font-weight:650;margin:10px 0 5px}input{width:100%;max-width:560px;padding:11px 12px;border:1px solid #aebbc5;border-radius:8px;background:#fff;color:var(--ink)}.result{margin-top:14px;min-height:60px}.result a{font-weight:650}.result code,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf1f3;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}.callout{border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px}.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f8;padding:14px;border-radius:8px;font-size:.88rem}.foot{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--muted);font-size:.88rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.step{min-height:110px}.top{align-items:flex-start;flex-direction:column}.wrap{padding:20px 16px 48px}}
+@media(max-width:420px){.flow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top" aria-label="Primary"><a href="/">OpenDEA Reference Registry</a><span><a href="/README.md">Repository guide</a> · <a href="/licensing.html">Licensing</a></span></nav>
+<header class="hero">
+<div class="eyebrow">Guided registry explorer</div>
+<h1>Understand the reference layer behind OpenDEA</h1>
+<p class="lede">This registry makes selected external identifiers and ECF coordinates consistently discoverable. It provides lookup and publication services; it does not redefine the standards or own OpenDEA's semantic model.</p>
+<p><a href="#lookup">Go to the lookup workspace ↓</a></p>
+</header>
+<section class="grid" aria-label="Registry datasets">
+<article class="dataset"><div class="eyebrow">Standards mirror</div><h2>IANA media types</h2><div class="metric" id="media-count">Loading</div><p>Canonical <code>type/subtype</code> identifiers used to describe content formats and representations.</p><a href="/media-types/">Browse media types</a></article>
+<article class="dataset"><div class="eyebrow">Standards mirror</div><h2>IANA URI schemes</h2><div class="metric" id="scheme-count">Loading</div><p>Registered URI scheme names such as <code>https</code>, with status and source references.</p><a href="/uri-schemes/">Browse URI schemes</a></article>
+<article class="dataset"><div class="eyebrow">OpenDEA reference</div><h2>ECF coordinates</h2><div class="metric" id="ecf-count">Loading</div><p>The 7 × 7 coordinate enumeration derived from the authoritative Enterprise Concept Framework.</p><a href="/ecf/">Browse ECF coordinates</a></article>
+</section>
+<section class="section">
+<div class="eyebrow">Position and responsibility</div><h2>Where the registry fits</h2>
+<p class="muted">The registry is a supporting reference service alongside the governed OpenDEA semantic foundation. The arrows below show the authority and publication flow, not a transfer of ownership.</p>
+<div class="flow" aria-label="Registry data flow">
+<div class="step" data-step="0" aria-current="true"><button type="button"><strong>1. Source authorities</strong><small>IANA registries and the ECF metaframework</small></button></div>
+<div class="step" data-step="1"><button type="button"><strong>2. Controlled ingestion</strong><small>Fetch, parse and transform source data</small></button></div>
+<div class="step" data-step="2"><button type="button"><strong>3. Validation</strong><small>Schema, invariants, provenance and integrity</small></button></div>
+<div class="step" data-step="3"><button type="button"><strong>4. Publication</strong><small>JSON, human-readable pages and path shims</small></button></div>
+<div class="step" data-step="4"><button type="button"><strong>5. Consumers</strong><small>Catalogues, tooling, integrations and applications</small></button></div>
+</div>
+<div class="detail" id="step-detail" aria-live="polite"><strong>Source authorities</strong><p>IANA owns its protocol registries. The ECF domain and stage definitions are maintained in dea-metaframework. This repository consumes those authorities and records provenance.</p></div>
+<div class="callout"><strong>Authority boundary</strong><p>OpenDEA entity semantics belong to the canonical metamodel and applicable catalogues. ECF definitions belong to <a href="https://github.com/technehub-labs/dea-metaframework">dea-metaframework</a>. This repository publishes reference lookups and derived coordinate enumeration only.</p></div>
+</section>
+<section class="section" id="lookup">
+<div class="eyebrow">Try a lookup</div><h2>Registry lookup workspace</h2>
+<p class="muted">Search the current published snapshots in your browser. Search is performed against the downloaded public JSON mirror. No query is sent to a separate service.</p>
+<div class="tabs" role="group" aria-label="Dataset"><button type="button" data-kind="media" aria-pressed="true">Media type</button><button type="button" data-kind="scheme" aria-pressed="false">URI scheme</button><button type="button" data-kind="ecf" aria-pressed="false">ECF coordinate</button></div>
+<div class="lookup">
+<label for="query">Identifier or keyword</label><input id="query" type="search" placeholder="Try application/json" autocomplete="off" spellcheck="false">
+<div class="result" id="result" aria-live="polite">Loading registry data…</div>
+</div>
+<div class="callout"><h3>Machine-readable access</h3><p>Integrations can consume the complete JSON mirrors directly:</p><ul><li><a href="/data/media-types/iana-media-types.json">Media types JSON</a></li><li><a href="/data/uri-schemes/iana-uri-schemes.json">URI schemes JSON</a></li><li><a href="/data/ecf-coordinates/coordinates.json">ECF coordinates JSON</a></li><li><a href="/data/paths.tsv">Resolver path catalogue (TSV)</a></li></ul></div>
+</section>
+<section class="section">
+<div class="eyebrow">Applied use</div><h2>Three common integration situations</h2>
+<div class="grid">
+<article class="panel"><h3>Validate a payload contract</h3><p>A service publishes JSON. A catalogue or integration record can use the canonical media type <code>application/json</code> rather than a locally invented label.</p><p><a href="/media-types/application/json.html">Inspect the record</a> · <a href="/dea/application/json">Resolve the canonical path</a></p></article>
+<article class="panel"><h3>Interpret a URI identifier</h3><p>An integration contains an <code>https:</code> URI. A consumer can confirm the registered scheme and inspect its status and references.</p><p><a href="/uri-schemes/https.html">Inspect the scheme</a> · <a href="/dea/https">Resolve the canonical path</a></p></article>
+<article class="panel"><h3>Reference an ECF position</h3><p>An architecture artefact is classified at a domain and lifecycle stage. The coordinate identifier provides a consistent lookup into the 7 × 7 matrix.</p><p><a href="/ecf/governance-existence/conceive.html">Inspect an example coordinate</a></p></article>
+</div>
+</section>
+<footer class="foot"><p>Snapshot provenance and implementation details are documented in the <a href="https://github.com/technehub-labs/dea-catalog-references/blob/main/docs/DATA-PROVENANCE.md">data provenance guide</a>. The registry is a read-only mirror and publication surface. An unknown lookup means no matching record was found in this snapshot; it does not, by itself, establish that an identifier is invalid or unregistered.</p><p><a href="/">Registry home</a> · <a href="https://github.com/technehub-labs/dea-catalog-references">Source repository</a> · <a href="/healthz">Publication health check</a></p></footer>
+</main>
+<script>
+const sources={media:"/data/media-types/iana-media-types.json",scheme:"/data/uri-schemes/iana-uri-schemes.json",ecf:"/data/ecf-coordinates/coordinates.json"};
+const cache={};let kind="media";
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(k){if(cache[k])return cache[k];const response=await fetch(sources[k]);if(!response.ok)throw new Error("Dataset request failed ("+response.status+")");cache[k]=await response.json();return cache[k]}
+function hrefFor(k,r){if(k==="media")return "/media-types/"+encodeURIComponent(r.type)+"/"+encodeURIComponent(r.subtype)+".html";if(k==="scheme")return "/uri-schemes/"+encodeURIComponent(r.name)+".html";return "/ecf/"+encodeURIComponent(r.domain_token)+"/"+encodeURIComponent(r.stage_token)+".html"}
+function recordName(k,r){return k==="media"?r.name:k==="scheme"?r.name:r.id}
+function renderRecord(k,r){const name=recordName(k,r);const desc=k==="media"?"Status: "+(r.status||"not supplied"):k==="scheme"?"Status: "+(r.status||"not supplied"):"Domain: "+r.domain+" · Stage: "+r.stage+" · Typical work: "+r.typical_work;return '<article><strong><a href="'+hrefFor(k,r)+'">'+safe(name)+'</a></strong><p>'+safe(desc)+'</p></article>'}
+async function search(){const q=$("query").value.trim().toLowerCase();if(!q){$("result").textContent="Enter an identifier or keyword to search.";return}try{const data=await load(kind);const records=kind==="ecf"?data.coordinates:data.records;const found=records.filter(r=>{const hay=kind==="media"?[r.name,r.type,r.subtype,r.status,r.annotation].join(" "):kind==="scheme"?[r.name,r.status,r.description,r.annotation].join(" "):[r.id,r.domain,r.stage,r.typical_work,r.domain_token,r.stage_token].join(" ");return hay.toLowerCase().includes(q)}).slice(0,12);$("result").innerHTML=found.length?found.map(r=>renderRecord(kind,r)).join(""):"<p>No matching record in this snapshot. Check the source registry or the owning ECF definition before concluding that the identifier is invalid.</p>";}catch(e){$("result").textContent="Unable to load the dataset. Use the direct JSON links below or try again later."}}
+document.querySelectorAll("[data-kind]").forEach(b=>b.addEventListener("click",()=>{kind=b.dataset.kind;document.querySelectorAll("[data-kind]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("query").placeholder=kind==="media"?"Try application/json":kind==="scheme"?"Try https":"Try governance-existence.conceive";$("query").value="";$("result").textContent="Enter an identifier or keyword to search."}));
+$("query").addEventListener("input",()=>{clearTimeout(window.searchTimer);window.searchTimer=setTimeout(search,180)});
+const steps=[
+["Source authorities","IANA owns its protocol registries. The ECF domain and stage definitions are maintained in dea-metaframework. This repository consumes those authorities and records provenance."],
+["Controlled ingestion","Fetch and parser scripts transform upstream IANA XML and the authoritative ECF matrix into tracked JSON snapshots. Refreshes must preserve source and retrieval evidence."],
+["Validation","The validator checks expected record counts, canonical uniqueness, required fields, redaction, generated page coverage, resolver targets and checksum integrity."],
+["Publication","The build generates human-readable record pages, machine-readable JSON mirrors, the ECF coordinate pages and static Path B-1 resolver shims. GitHub Pages publishes the assembled site."],
+["Consumers","OpenDEA catalogues, architecture tooling, integration services and applications can use stable identifiers and lookup surfaces without taking ownership of source definitions."]
+];
+document.querySelectorAll("[data-step]").forEach(el=>el.querySelector("button").addEventListener("click",()=>{document.querySelectorAll("[data-step]").forEach(x=>x.setAttribute("aria-current",String(x===el)));const s=steps[Number(el.dataset.step)];$("step-detail").innerHTML="<strong>"+safe(s[0])+"</strong><p>"+safe(s[1])+"</p>"}));
+Promise.all([load("media"),load("scheme"),load("ecf")]).then(([m,s,e])=>{$("media-count").textContent=m.count.toLocaleString()+" records";$("scheme-count").textContent=s.count.toLocaleString()+" records";$("ecf-count").textContent=e.count.toLocaleString()+" coordinates";$("result").textContent="Choose a dataset and enter an identifier or keyword."}).catch(()=>{["media-count","scheme-count","ecf-count"].forEach(id=>$(id).textContent="Dataset unavailable");$("result").textContent="The registry data could not be loaded. Direct JSON links remain available."});
+</script>
+</body>
+</html>
