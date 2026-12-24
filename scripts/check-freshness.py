@@ -44,8 +44,8 @@ def evaluate(source, baseline, now, fetcher=_fetch, timeout=30):
     try:
         status, body, response_headers = fetcher(source["url"], headers, timeout)
         result["http_status"] = status
-        result["etag"] = response_headers.get("ETag") or response_headers.get("etag")
-        result["last_modified"] = response_headers.get("Last-Modified") or response_headers.get("last-modified")
+        result["etag"] = response_headers.get("ETag") or response_headers.get("etag") or baseline.get("etag")
+        result["last_modified"] = response_headers.get("Last-Modified") or response_headers.get("last-modified") or baseline.get("last_modified")
         if status == 304:
             result["upstream_sha256"] = baseline.get("sha256")
             result["change_status"] = "unchanged" if baseline.get("sha256") else "baseline_missing"
