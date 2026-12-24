@@ -6,6 +6,17 @@ The public registry is hosted at **[lists.technehub.com](https://lists.technehub
 
 This repository is a **reference-data and publication service**. It is not a repository of OpenDEA domain entities, and it does not establish or override the semantic authority of the sources it mirrors.
 
+## Start here
+
+The published [Registry Explorer](https://lists.technehub.com/explore.html) is the guided entry point. It explains the registry's position, lets readers inspect the publication flow, and provides an in-browser lookup across the published datasets.
+
+| If you are... | Start with... |
+|---|---|
+| An enterprise or business architect | [Purpose and architectural position](#purpose-and-architectural-position), [ECF coordinates](#ecf-coordinates), and the [interactive explorer](https://lists.technehub.com/explore.html) |
+| A developer or integration architect | [Public interfaces](#public-interfaces) and [Practical use and integration patterns](#practical-use-and-integration-patterns) |
+| A data or platform engineer | [Data, generation and publication architecture](#data-generation-and-publication-architecture), [Build, validate and publish](#build-validate-and-publish), and [Data provenance](docs/DATA-PROVENANCE.md) |
+| A governance or assurance reviewer | [Authority boundaries](#authority-boundaries), [Governance and change control](#governance-and-change-control), and [Licensing and personal-data handling](#licensing-attribution-and-personal-data-handling) |
+
 ## Purpose and architectural position
 
 OpenDEA separates normative semantic definitions, catalogued enterprise content, and supporting reference data. This repository occupies the supporting reference-data role:
@@ -52,14 +63,14 @@ If an upstream authority changes, its current definition takes precedence. This 
 
 ## What is published
 
-| Dataset | Current snapshot | Records | Machine-readable source |
-|---|---:|---:|---|
-| IANA media types | 2026-10-16 | 2,366 | `data/media-types/iana-media-types.json` |
-| IANA URI schemes | 2026-10-16 | 451 | `data/uri-schemes/iana-uri-schemes.json` |
-| ECF coordinates | 2026-10-16 | 49 | `data/ecf-coordinates/coordinates.json` |
-| Resolver path catalogue | Generated from the two IANA mirrors | 2,817 paths | `data/paths.tsv` |
+| Dataset | Purpose | Machine-readable source |
+|---|---|---|
+| IANA media types | Canonical content-format identifiers | `data/media-types/iana-media-types.json` |
+| IANA URI schemes | Registered URI scheme identifiers | `data/uri-schemes/iana-uri-schemes.json` |
+| ECF coordinates | Derived domain and lifecycle-stage coordinates | `data/ecf-coordinates/coordinates.json` |
+| Resolver path catalogue | Generated canonical path-to-publication mapping | `data/paths.tsv` |
 
-The snapshot dates above describe the data currently represented in the repository; they are **not** a claim that the upstream registries were refreshed on the date of the latest code change.
+Record counts, source snapshot dates and refresh evidence are dataset metadata, not manually maintained README facts. Consult the JSON metadata and the [Registry Explorer](https://lists.technehub.com/explore.html) for values from the currently published snapshots.
 
 ### IANA media types
 
@@ -152,6 +163,68 @@ Template paths above are documentation, not literal URLs. Use concrete values wh
 Path B-1 provides static compatibility shims for the 2,817 mirrored IANA records. Each shim uses a zero-delay HTML meta refresh and a canonical-link declaration to reach the corresponding human-readable record page. This is **not an HTTP 301 redirect** and should not be described or consumed as one.
 
 The `data/paths.tsv` catalogue is the compact machine lookup surface for clients that need to map a canonical path to its publication target. It is generated from the JSON mirrors. The JSON mirrors remain the richer machine-readable data surfaces.
+
+## Practical use and integration patterns
+
+The registry offers both human-readable pages and bulk machine-readable snapshots. Use the canonical identifier as the lookup key; do not use a display label, a subtype without its top-level media type, or a locally invented alias as a substitute.
+
+### Resolve a media type
+
+For a JSON representation, the canonical media type is `application/json`.
+
+- Human-readable record: [application/json](https://lists.technehub.com/media-types/application/json.html)
+- Canonical resolver path: [`/dea/application/json`](https://lists.technehub.com/dea/application/json)
+- Machine-readable source: [IANA media-types JSON](https://lists.technehub.com/data/media-types/iana-media-types.json)
+
+A local command-line consumer can select the record from the complete mirror:
+
+```bash
+curl -fsS https://lists.technehub.com/data/media-types/iana-media-types.json \
+  | jq '.records[] | select(.name == "application/json")'
+```
+
+The canonical key is the complete `type/subtype` pair. A subtype-only match is not sufficient.
+
+### Resolve a URI scheme
+
+For an HTTPS URI, the registered scheme key is `https`.
+
+- Human-readable record: [https](https://lists.technehub.com/uri-schemes/https.html)
+- Canonical resolver path: [`/dea/https`](https://lists.technehub.com/dea/https)
+- Machine-readable source: [IANA URI-schemes JSON](https://lists.technehub.com/data/uri-schemes/iana-uri-schemes.json)
+
+```bash
+curl -fsS https://lists.technehub.com/data/uri-schemes/iana-uri-schemes.json \
+  | jq '.records[] | select(.name == "https")'
+```
+
+### Resolve an ECF coordinate
+
+An artefact positioned in Governance & Existence at the Conceive stage uses the coordinate identifier `ecf:governance-existence.conceive`.
+
+- Human-readable record: [ECF coordinate](https://lists.technehub.com/ecf/governance-existence/conceive.html)
+- Machine-readable source: [ECF coordinates JSON](https://lists.technehub.com/data/ecf-coordinates/coordinates.json)
+
+```bash
+curl -fsS https://lists.technehub.com/data/ecf-coordinates/coordinates.json \
+  | jq '.coordinates[] | select(.id == "ecf:governance-existence.conceive")'
+```
+
+The coordinate identifies a position in the ECF matrix. It does not, by itself, define or classify an enterprise entity. The domain and stage definitions remain authoritative in `dea-metaframework`.
+
+### Consumer behaviour and unknown references
+
+Consumers should distinguish three outcomes:
+
+1. **Match found:** use the canonical identifier and retain the source context required by the consuming contract.
+2. **No match in this snapshot:** treat it as unresolved against this mirror. Check the upstream authority and the applicable source version before concluding that the identifier is invalid or unregistered.
+3. **Source or publication unavailable:** treat this as a dependency or availability failure, not as evidence that a reference does not exist.
+
+The JSON mirrors are bulk snapshots, not a transactional API. Consumers that require a stable, repeatable decision should record the snapshot metadata or content digest used for the decision. Do not assume that a Path B-1 resolver shim is an HTTP redirect: it is a static HTML meta-refresh page, not a 301/302 response.
+
+### Interactive orientation
+
+Use the [Registry Explorer](https://lists.technehub.com/explore.html) to inspect the source-to-publication flow, search the three datasets in the browser and follow concrete examples to their published records. The explorer reads the public JSON mirrors directly; it does not introduce a separate data authority.
 
 ## Build, validate and publish
 
@@ -255,24 +328,13 @@ This repository follows the OpenDEA methodology-first approach:
 
 The repository's historical decisions and implementation slices are recorded in [Foundations](docs/FOUNDATIONS.md). Source schemas, upstream locations and snapshot details are recorded in [Data provenance](docs/DATA-PROVENANCE.md).
 
-## Current state and next enrichment
+## Stable documentation and operational state
 
-The current implementation provides three reference datasets, a static resolver, per-record publication, checksum verification, personal-data redaction and CI-driven generation. PR #6 moved the high-cardinality generated application HTML trees out of the tracked Git tree while retaining their public paths and adding publication-artifact smoke tests. Issue #5 is closed following that implementation.
+This README is the durable orientation and knowledge-sharing layer. It explains the registry's purpose, authority boundaries, architectural position, interfaces and established consumer patterns. It should change when those concepts or contracts change, not whenever a workflow runs.
 
-The next improvements should strengthen freshness, schema governance and consumer integration rather than add more generated HTML to Git:
+Operational facts are maintained through the data and publication mechanisms. Dataset counts and source snapshot metadata belong in the JSON mirror metadata; integrity belongs in `data/SHA256SUMS`; validation and publication outcomes belong in GitHub Actions and generated evidence. The explorer reads the published dataset metadata at runtime rather than duplicating record counts in prose.
 
-| Priority | Enrichment | Rationale / expected mechanism |
-|---|---|---|
-| P1 | Upstream freshness and refresh policy | Define a refresh cadence and staleness threshold; record fetch timestamp, upstream source validators (ETag / Last-Modified where available), snapshot provenance and review evidence. Avoid silently presenting an old snapshot as current. |
-| P1 | Machine-readable schemas | Add versioned JSON Schemas for the media-type, URI-scheme, ECF-coordinate and resolver datasets; validate schema compatibility as well as record counts and page coverage. |
-| P1 | Allocation and pointer conformance | Reconcile this repository's formal portfolio allocation with the current architecture-framework root model. Generate any required repository pointer through the canonical allocation fan-out; do not hand-author generated pointer files. |
-| P2 | Consumer contract tests | Add small, representative downstream fixtures that verify canonical identifiers, resolver mappings, lifecycle annotations and ECF coordinate compatibility. |
-| P2 | Publication smoke tests | Test representative URLs and content semantics for each published dataset, including extensionless resolution, JSON alternate links, licensing links and the Path B-1 meta-refresh/canonical-link contract. |
-| P2 | Provenance completeness | Record source retrieval time, source URL, snapshot date, parser/build version and content digest as structured metadata for every dataset. |
-| P3 | Resolver evolution decision | Evaluate whether usage justifies Path B-2 (a dynamic resolver with real HTTP redirects). Keep it deferred until operational ownership, hosting, migration and compatibility requirements are evidenced. |
-| P3 | Registry scope expansion | Admit additional registries only through a defined use case, authoritative source, licensing review, schema, refresh mechanism and consumer requirement. |
-
-These are improvement candidates, not claims that the mechanisms already exist or approved commitments to implement them. Prioritise them through explicit repository issues and change decisions.
+The enrichment programme is tracked as discrete, reviewable work items under [issue #8](https://github.com/technehub-labs/dea-catalog-references/issues/8). The README should link to those issues rather than become a manually maintained project status report.
 
 ## Contributing
 
