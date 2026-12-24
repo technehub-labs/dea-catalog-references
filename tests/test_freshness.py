@@ -28,6 +28,13 @@ class FreshnessEvaluationTests(unittest.TestCase):
         self.assertIsNone(result["etag"])
         self.assertIsNone(result["last_modified"])
 
+    def test_not_modified_uses_accepted_digest(self):
+        digest = hashlib.sha256(b"upstream").hexdigest()
+        result = evaluate(self.source, {"sha256":digest,"etag":'"v1"'}, self.now,
+                          self.fetcher(status=304, body=b"", headers={"ETag":'"v1"'}))
+        self.assertEqual(result["change_status"], "unchanged")
+        self.assertEqual(result["upstream_sha256"], digest)
+
     def test_missing_baseline(self):
         result = evaluate(self.source, {}, self.now, self.fetcher())
         self.assertEqual(result["change_status"], "baseline_missing")
@@ -38,6 +45,11 @@ class FreshnessEvaluationTests(unittest.TestCase):
         result = evaluate(self.source, {"sha256":"a"*64}, self.now, fail)
         self.assertEqual(result["change_status"], "fetch_failed")
         self.assertIn("timed out", result["error"])
+
+    def test_snapshot_outdated_against_observed_source(self):
+        digest = hashlib.sha256(b"upstream").hexdigest()
+        result = evaluate(self.source, {"sha256":digest}, self.now, self.fetcher())
+        self.assertEqual(result["source_alignment_status"], "snapshot_outdated")
 
     def test_stale_snapshot(self):
         result = evaluate(self.source, {}, self.now, self.fetcher())
