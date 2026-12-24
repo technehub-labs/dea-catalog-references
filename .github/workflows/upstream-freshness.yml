@@ -8,13 +8,15 @@ on:
 permissions:
   contents: read
   issues: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: upstream-freshness
+  group: pages-\${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  observe:
+  observe-and-publish:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,7 +28,7 @@ jobs:
       - name: Observe upstream sources and snapshot age
         id: freshness
         run: python3 scripts/check-freshness.py --output build/freshness-report.json
-      - name: Upload freshness report
+      - name: Upload freshness report evidence
         uses: actions/upload-artifact@v4
         with:
           name: upstream-freshness-\${{ github.run_id }}
@@ -51,7 +53,7 @@ jobs:
 
           The machine-readable report is attached to workflow run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID.
 
-          This workflow does not modify snapshots or accept baselines. Reconcile changes through the normal parser, validation and pull-request process. After the corresponding snapshots have been reviewed and updated, an authorised maintainer may explicitly accept the source digests using the documented --accept-baseline procedure and include the baseline file in that reviewed change.
+          This workflow does not modify snapshots or accept baselines. Reconcile changes through the normal parser, validation and pull-request process. After the corresponding snapshots have been reviewed and updated, an authorised maintainer may explicitly accept source digests only when they match the generated snapshots.
           EOF
           )"
           existing="$(gh issue list --state open --search "$title in:title" --json number --jq 'length')"
@@ -60,3 +62,24 @@ jobs:
           else
             echo "An open upstream freshness review issue already exists; no duplicate created."
           fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Generate publication HTML
+        run: python3 scripts/build-html.py
+      - name: Validate generated publication
+        run: python3 scripts/validate-data.py
+      - name: Assemble Pages artifact with operational freshness metadata
+        run: |
+          mkdir -p _site/data
+          rsync -a --exclude='.git' --exclude='_site' ./ _site/
+          cp build/freshness-report.json _site/data/freshness.json
+          test -s _site/data/freshness.json
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy freshness metadata
+        id: deployment
+        uses: actions/deploy-pages@v4
