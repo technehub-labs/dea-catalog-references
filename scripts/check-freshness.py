@@ -39,7 +39,7 @@ def evaluate(source, baseline, now, fetcher=_fetch, timeout=30):
         "stale_after_days": source["stale_after_days"], "observed_at": iso(now),
         "http_status": None, "etag": None, "last_modified": None, "upstream_sha256": None,
         "baseline_sha256": baseline.get("sha256"), "change_status": None,
-        "snapshot_date": None, "snapshot_age_days": None, "freshness_status": None, "error": None
+        "snapshot_date": None, "snapshot_age_days": None, "snapshot_source_sha256": None, "source_alignment_status": None, "freshness_status": None, "error": None
     }
     try:
         status, body, response_headers = fetcher(source["url"], headers, timeout)
@@ -69,7 +69,17 @@ def evaluate(source, baseline, now, fetcher=_fetch, timeout=30):
             age = (now.date() - snapshot_day).days
             result["snapshot_date"] = snapshot_date
             result["snapshot_age_days"] = age
-            result["freshness_status"] = "stale" if age > source["stale_after_days"] else "within_threshold"
+            if age > source["stale_after_days"]:
+                result["freshness_status"] = "stale"
+            elif age > source["refresh_cadence_days"]:
+                result["freshness_status"] = "refresh_due"
+            else:
+                result["freshness_status"] = "within_threshold"
+        result["snapshot_source_sha256"] = snapshot.get("source_sha256")
+        if result["upstream_sha256"] and result["snapshot_source_sha256"]:
+            result["source_alignment_status"] = "aligned" if result["upstream_sha256"] == result["snapshot_source_sha256"] else "snapshot_outdated"
+        else:
+            result["source_alignment_status"] = "unknown"
         else:
             result["freshness_status"] = "snapshot_date_missing"
     except Exception as exc:
@@ -89,7 +99,7 @@ def main():
     results = [evaluate(src, baseline_doc["sources"].get(src["id"], {}), now,
                         timeout=policy["request_timeout_seconds"]) for src in policy["sources"]]
     if args.accept_baseline:
-        if any(r["change_status"] == "fetch_failed" or not r["upstream_sha256"] for r in results):
+        if any(r["change_status"] == "fetch_failed" or not r["upstream_sha256"] or r["snapshot_source_sha256"] != r["upstream_sha256"] for r in results):
             print("Baseline not accepted: one or more source observations failed.", file=sys.stderr)
             return 2
         for r in results:
@@ -99,14 +109,15 @@ def main():
             }
         BASELINE_PATH.write_text(json.dumps(baseline_doc, indent=2) + "\n", encoding="utf-8")
     attention = [r for r in results if r["change_status"] in {"changed","baseline_missing","fetch_failed"}
-                 or r["freshness_status"] != "within_threshold"]
+                 or r["freshness_status"] != "within_threshold"
+                 or r["source_alignment_status"] in {"snapshot_outdated", "unknown"}]
     report = {"report_version":"1.0.0","observed_at":iso(now),
               "overall_status":"review_required" if attention else "within_policy",
               "attention_count":len(attention),"policy_version":policy["policy_version"],"sources":results}
     output = ROOT / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    summary = "; ".join(f'{r["id"]}: {r["change_status"]}/{r["freshness_status"]}' for r in results)
+    summary = "; ".join(f'{r["id"]}: {r["change_status"]}/{r["freshness_status"]}/{r["source_alignment_status"]}' for r in results)
     print(f'Freshness status: {report["overall_status"]} ({len(attention)} item(s) require review)')
     print(summary)
     if os.environ.get("GITHUB_OUTPUT"):
