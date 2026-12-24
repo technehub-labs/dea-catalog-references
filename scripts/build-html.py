@@ -21,6 +21,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+
+def _write_html(path: Path, content: str) -> None:
+    """Write HTML without propagating upstream trailing whitespace."""
+    normalized = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
+    path.write_text(normalized)
+
 # --- shared style for all generated pages -----------------------------------
 
 SHARED_STYLE = """
@@ -363,10 +369,10 @@ def ecf_cell_html(coord: dict) -> str:
 
 def main() -> None:
     # Master indices
-    (ROOT / "media-types/index.html").write_text(media_types_html())
+    _write_html(ROOT / "media-types/index.html", media_types_html())
     print("wrote media-types/index.html")
 
-    (ROOT / "uri-schemes/index.html").write_text(uri_schemes_html())
+    _write_html(ROOT / "uri-schemes/index.html", uri_schemes_html())
     print("wrote uri-schemes/index.html")
 
     # Per-record media type pages. Per-type listings live in a separate
@@ -382,13 +388,13 @@ def main() -> None:
         top_dir = ROOT / "media-types" / top
         top_dir.mkdir(parents=True, exist_ok=True)
         for rec in recs:
-            (top_dir / f"{rec['subtype']}.html").write_text(media_type_per_record(rec))
+            _write_html(top_dir / f"{rec['subtype']}.html", media_type_per_record(rec))
             total_mt_records += 1
 
     by_type_dir = ROOT / "media-types" / "by-type"
     by_type_dir.mkdir(parents=True, exist_ok=True)
     for top, recs in by_type.items():
-        (by_type_dir / f"{top}.html").write_text(media_type_index_for_type(top, recs))
+        _write_html(by_type_dir / f"{top}.html", media_type_index_for_type(top, recs))
     print(
         f"wrote {total_mt_records} per-record media-type pages "
         f"({len(by_type)} per-type indices at /media-types/by-type/)"
@@ -398,7 +404,7 @@ def main() -> None:
     us_data = json.loads((ROOT / "data/uri-schemes/iana-uri-schemes.json").read_text())
     total_us_records = 0
     for rec in us_data["records"]:
-        (ROOT / "uri-schemes" / f"{rec['name']}.html").write_text(uri_scheme_per_record(rec))
+        _write_html(ROOT / "uri-schemes" / f"{rec['name']}.html", uri_scheme_per_record(rec))
         total_us_records += 1
     print(f"wrote {total_us_records} per-record URI-scheme pages")
 
@@ -420,7 +426,7 @@ def main() -> None:
         s_token = c["stage_token"]
         out_dir = ROOT / "ecf" / d_token
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / f"{s_token}.html").write_text(ecf_cell_html(c))
+        _write_html(out_dir / f"{s_token}.html", ecf_cell_html(c))
     print(f"wrote {len(coords['coordinates'])} ECF cell pages")
 
 
