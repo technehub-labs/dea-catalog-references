@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-\${{ github.ref }}
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -31,16 +31,16 @@ jobs:
       - name: Upload freshness report evidence
         uses: actions/upload-artifact@v4
         with:
-          name: upstream-freshness-\${{ github.run_id }}
+          name: upstream-freshness-${{ github.run_id }}
           path: build/freshness-report.json
           if-no-files-found: error
           retention-days: 90
       - name: Open review issue when attention is required
         if: steps.freshness.outputs.attention_count != '0'
         env:
-          GH_TOKEN: \${{ github.token }}
-          SUMMARY: \${{ steps.freshness.outputs.summary }}
-          REPORT_STATUS: \${{ steps.freshness.outputs.overall_status }}
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.freshness.outputs.summary }}
+          REPORT_STATUS: ${{ steps.freshness.outputs.overall_status }}
         run: |
           title="Upstream freshness review required"
           body="$(cat <<EOF
