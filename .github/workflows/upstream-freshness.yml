@@ -1,0 +1,62 @@
+name: Upstream freshness
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-freshness
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Observe upstream sources and snapshot age
+        id: freshness
+        run: python3 scripts/check-freshness.py --output build/freshness-report.json
+      - name: Upload freshness report
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-freshness-\${{ github.run_id }}
+          path: build/freshness-report.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Open review issue when attention is required
+        if: steps.freshness.outputs.attention_count != '0'
+        env:
+          GH_TOKEN: \${{ github.token }}
+          SUMMARY: \${{ steps.freshness.outputs.summary }}
+          REPORT_STATUS: \${{ steps.freshness.outputs.overall_status }}
+        run: |
+          title="Upstream freshness review required"
+          body="$(cat <<EOF
+          The scheduled observation identified source changes, an unaccepted baseline, a fetch failure, or a snapshot outside its freshness threshold.
+
+          **Report status:** $REPORT_STATUS
+
+          **Observed conditions:**
+          $SUMMARY
+
+          The machine-readable report is attached to workflow run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID.
+
+          This workflow does not modify snapshots or accept baselines. Reconcile changes through the normal parser, validation and pull-request process. After the corresponding snapshots have been reviewed and updated, an authorised maintainer may explicitly accept the source digests using the documented --accept-baseline procedure and include the baseline file in that reviewed change.
+          EOF
+          )"
+          existing="$(gh issue list --state open --search "$title in:title" --json number --jq 'length')"
+          if [ "$existing" = "0" ]; then
+            gh issue create --title "$title" --body "$body"
+          else
+            echo "An open upstream freshness review issue already exists; no duplicate created."
+          fi
