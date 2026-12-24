@@ -1,6 +1,9 @@
 import hashlib
 import sys
 import unittest
+import json
+import tempfile
+from unittest.mock import patch
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -48,7 +51,12 @@ class FreshnessEvaluationTests(unittest.TestCase):
 
     def test_snapshot_outdated_against_observed_source(self):
         digest = hashlib.sha256(b"upstream").hexdigest()
-        result = evaluate(self.source, {"sha256":digest}, self.now, self.fetcher())
+        with tempfile.TemporaryDirectory() as tmp:
+            snapshot = Path(tmp) / self.source["snapshot_path"]
+            snapshot.parent.mkdir(parents=True)
+            snapshot.write_text(json.dumps({"snapshot_date":"2026-12-01","source_sha256":"b"*64}))
+            with patch("check_freshness.ROOT", Path(tmp)):
+                result = evaluate(self.source, {"sha256":digest}, self.now, self.fetcher())
         self.assertEqual(result["source_alignment_status"], "snapshot_outdated")
 
     def test_stale_snapshot(self):
