@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lists.technehub.com/schemas/resolver-path-row.schema.json",
+  "$id": "https://lists.technehub.com/schemas/v1.0.0/resolver-path-row.schema.json",
   "title": "Resolver path catalogue row",
   "type": "object",
   "additionalProperties": false,
