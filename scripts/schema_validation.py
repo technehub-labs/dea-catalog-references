@@ -68,7 +68,7 @@ def _validate_path_catalogue() -> int:
     for line_number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not raw:
             continue
-        parts = raw.split("\\t")
+        parts = raw.split("\t")
         if len(parts) != 2:
             raise ValueError(f"data/paths.tsv:{line_number}: expected exactly two tab-separated fields")
         row = {"path": parts[0], "target": parts[1]}
