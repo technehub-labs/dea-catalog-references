@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lists.technehub.com/schemas/iana-media-types.schema.json",
+  "$id": "https://lists.technehub.com/schemas/v1.0.0/iana-media-types.schema.json",
   "title": "IANA media types snapshot",
   "type": "object",
   "additionalProperties": false,
