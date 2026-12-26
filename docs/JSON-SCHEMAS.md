@@ -26,7 +26,7 @@ The validator also checks cross-record constraints that JSON Schema alone cannot
 
 ## Versioning and compatibility
 
-The `$id` of each schema is stable and identifies the contract. The schema dialect is explicit. A schema version is not a dataset version, source snapshot date, parser version or upstream registry version.
+The `$id` of each schema is a versioned, immutable contract URI under `/schemas/v1.0.0/`. The schema dialect is explicit. A future incompatible contract is published under a new versioned URI rather than silently changing the meaning of the v1.0.0 contract. A schema version is not a dataset version, source snapshot date, parser version or upstream registry version.
 
 - **Additive, backward-compatible change:** a newly optional field or a newly observed source value that remains within the existing field types and constraints. Update the schema and fixtures in the same reviewed change.
 - **Potentially breaking change:** removing or renaming a required field, narrowing an accepted value space, changing identifier construction, changing nullability, or changing the meaning of an existing property. Such a change requires an explicit compatibility decision and migration/rollback guidance before release.
