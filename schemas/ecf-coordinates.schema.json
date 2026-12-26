@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lists.technehub.com/schemas/ecf-coordinates.schema.json",
+  "$id": "https://lists.technehub.com/schemas/v1.0.0/ecf-coordinates.schema.json",
   "title": "Enterprise Concept Framework coordinates snapshot",
   "type": "object",
   "additionalProperties": false,
