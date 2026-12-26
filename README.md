@@ -14,7 +14,7 @@ The published [Registry Explorer](https://lists.technehub.com/explore.html) is t
 |---|---|
 | An enterprise or business architect | [Purpose and architectural position](#purpose-and-architectural-position), [ECF coordinates](#ecf-coordinates), and the [interactive explorer](https://lists.technehub.com/explore.html) |
 | A developer or integration architect | [Public interfaces](#public-interfaces) and [Practical use and integration patterns](#practical-use-and-integration-patterns) |
-| A data or platform engineer | [Data, generation and publication architecture](#data-generation-and-publication-architecture), [Build, validate and publish](#build-validate-and-publish), and [Data provenance](docs/DATA-PROVENANCE.md) |
+| A data or platform engineer | [Data, generation and publication architecture](#data-generation-and-publication-architecture), [Build, validate and publish](#build-validate-and-publish), and [Data provenance](docs/DATA-PROVENANCE.md), [JSON Schema contracts](docs/JSON-SCHEMAS.md) |
 | A governance or assurance reviewer | [Authority boundaries](#authority-boundaries), [Governance and change control](#governance-and-change-control), and [Licensing and personal-data handling](#licensing-attribution-and-personal-data-handling) |
 
 ## Purpose and architectural position
