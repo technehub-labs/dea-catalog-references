@@ -37,12 +37,17 @@ def validate_instance(instance: dict, schema: dict, label: str = "instance") -> 
         raise ValueError(details)
 
 
-def _check_count_maps(document: dict, records: list[dict], fields: tuple[str, ...], label: str) -> None:
-    for field in fields:
-        actual = dict(sorted(Counter(record[field] for record in records).items()))
-        declared = document.get(field, {})
+def _check_count_maps(
+    document: dict,
+    records: list[dict],
+    fields: tuple[tuple[str, str], ...],
+    label: str,
+) -> None:
+    for aggregate_field, record_field in fields:
+        actual = dict(sorted(Counter(record[record_field] for record in records).items()))
+        declared = document.get(aggregate_field, {})
         if actual != dict(sorted(declared.items())):
-            raise ValueError(f"{label}: {field} does not match record contents")
+            raise ValueError(f"{label}: {aggregate_field} does not match record contents")
 
 
 def _check_reference_counts(records: list[dict], label: str) -> None:
@@ -106,7 +111,11 @@ def validate_all() -> None:
 
     media = loaded["data/media-types/iana-media-types.json"]
     media_records = media["records"]
-    _check_count_maps(media, media_records, ("per_type_counts", "status_counts"), "media types")
+    _check_count_maps(
+        media, media_records,
+        (("per_type_counts", "type"), ("status_counts", "status")),
+        "media types",
+    )
     _check_reference_counts(media_records, "media types")
     for index, record in enumerate(media_records):
         if record["name"] != f'{record["type"]}/{record["subtype"]}':
@@ -114,7 +123,7 @@ def validate_all() -> None:
 
     uri = loaded["data/uri-schemes/iana-uri-schemes.json"]
     uri_records = uri["records"]
-    _check_count_maps(uri, uri_records, ("status_counts",), "URI schemes")
+    _check_count_maps(uri, uri_records, (("status_counts", "status"),), "URI schemes")
     _check_reference_counts(uri_records, "URI schemes")
     names = [record["name"].lower() for record in uri_records]
     if len(names) != len(set(names)):
