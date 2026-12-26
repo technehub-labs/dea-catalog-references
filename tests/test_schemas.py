@@ -16,10 +16,13 @@ class ReferenceSchemaTests(unittest.TestCase):
     def test_all_tracked_datasets_conform(self):
         schema_validation.validate_all()
 
-    def test_schemas_are_valid_draft_2020_12_documents(self):
-        for _, schema_path, _ in schema_validation.DATASETS:
-            schema_validation.load_schema(schema_path)
-        schema_validation.load_schema("schemas/resolver-path-row.schema.json")
+    def test_schemas_are_valid_versioned_draft_2020_12_documents(self):
+        schema_paths = [item[1] for item in schema_validation.DATASETS]
+        schema_paths.append("schemas/resolver-path-row.schema.json")
+        for schema_path in schema_paths:
+            schema = schema_validation.load_schema(schema_path)
+            self.assertIn("/schemas/v1.0.0/", schema["$id"])
+            self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
 
     def test_media_type_schema_rejects_missing_canonical_name(self):
         schema = schema_validation.load_schema("schemas/iana-media-types.schema.json")
