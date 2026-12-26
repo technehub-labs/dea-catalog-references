@@ -33,6 +33,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install validation dependencies
+        run: python3 -m pip install -r requirements.txt
+
       - name: Fetch authoritative upstream sources
         run: |
           bash scripts/fetch-iana.sh
