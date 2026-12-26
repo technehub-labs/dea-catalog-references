@@ -259,6 +259,8 @@ def validate_sha256sums() -> None:
 
 
 def main() -> None:
+    from schema_validation import validate_all
+    validate_all()
     validate_media_types()
     validate_uri_schemes()
     validate_ecf()

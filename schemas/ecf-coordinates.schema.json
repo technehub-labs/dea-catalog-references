@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lists.technehub.com/schemas/v1.0.0/ecf-coordinates.schema.json",
+  "title": "Enterprise Concept Framework coordinates snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "standard",
+    "domains",
+    "stages",
+    "count",
+    "snapshot_date",
+    "source_observed_at",
+    "source_sha256",
+    "source_etag",
+    "source_last_modified",
+    "coordinates"
+  ],
+  "properties": {
+    "source": {
+      "const": "technehub-labs/dea-metaframework/framework/matrix.md"
+    },
+    "standard": {
+      "const": "ECF (Enterprise Concept Framework)"
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "count": {
+      "const": 49
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_etag": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_last_modified": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coordinates": {
+      "type": "array",
+      "minItems": 49,
+      "maxItems": 49,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "domain",
+          "stage",
+          "domain_token",
+          "stage_token",
+          "typical_work",
+          "matrix_url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ecf:[a-z0-9-]+\\.[a-z]+$"
+          },
+          "domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain_token": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "stage_token": {
+            "type": "string",
+            "pattern": "^[a-z]+$"
+          },
+          "typical_work": {
+            "type": "string"
+          },
+          "matrix_url": {
+            "const": "https://github.com/technehub-labs/dea-metaframework/blob/main/framework/matrix.md"
+          }
+        }
+      }
+    }
+  }
+}
