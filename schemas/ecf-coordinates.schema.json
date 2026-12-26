@@ -90,7 +90,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^ecf:[a-z0-9-]+\\\\.[a-z]+$"
+            "pattern": "^ecf:[a-z0-9-]+\\.[a-z]+$"
           },
           "domain": {
             "type": "string",
