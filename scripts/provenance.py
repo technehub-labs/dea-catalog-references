@@ -8,7 +8,6 @@ import os
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
 
 from jsonschema import Draft202012Validator, FormatChecker
 
