@@ -1,7 +1,6 @@
 """Tests for machine-readable provenance and snapshot lineage."""
 from __future__ import annotations
 
-import copy
 import json
 import sys
 import tempfile
