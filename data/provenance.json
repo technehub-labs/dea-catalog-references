@@ -3,10 +3,10 @@
   "generated_at": "2026-12-28T02:28:00Z",
   "build": {
     "repository": "technehub-labs/dea-catalog-references",
-    "commit": "896310063f8be214c10474b2b0e9306f8af2e47c",
-    "workflow": "provenance-bootstrap",
-    "run_id": null,
-    "run_attempt": null
+    "commit": "6117624e53be7855c16f851bc77f9e9f09b1c4e9",
+    "workflow": "Governed source refresh",
+    "run_id": "51552272411",
+    "run_attempt": "1"
   },
   "validation": {
     "status": "passed",
