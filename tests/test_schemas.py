@@ -18,7 +18,7 @@ class ReferenceSchemaTests(unittest.TestCase):
 
     def test_schemas_are_valid_versioned_draft_2020_12_documents(self):
         schema_paths = [item[1] for item in schema_validation.DATASETS]
-        schema_paths.append("schemas/resolver-path-row.schema.json")
+        schema_paths.extend(["schemas/resolver-path-row.schema.json", "schemas/reference-provenance.schema.json"])
         for schema_path in schema_paths:
             schema = schema_validation.load_schema(schema_path)
             self.assertIn("/schemas/v1.0.0/", schema["$id"])
