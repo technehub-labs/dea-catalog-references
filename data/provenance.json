@@ -1,0 +1,100 @@
+{
+  "provenance_version": "1.0.0",
+  "generated_at": "2026-12-28T02:28:00Z",
+  "build": {
+    "repository": "technehub-labs/dea-catalog-references",
+    "commit": "896310063f8be214c10474b2b0e9306f8af2e47c",
+    "workflow": "provenance-bootstrap",
+    "run_id": null,
+    "run_attempt": null
+  },
+  "validation": {
+    "status": "passed",
+    "reference": "Validate data workflow run #46; snapshot and schema validation",
+    "run_url": "https://github.com/technehub-labs/dea-catalog-references/actions/runs/51876756759"
+  },
+  "integrity_manifest": {
+    "path": "data/SHA256SUMS",
+    "sha256": "94633f880129a20cd7e1f4d5a46c20e2fe7de7c0cc0c5d3bd8f2d14cdfa25dcf"
+  },
+  "datasets": [
+    {
+      "dataset_id": "iana-media-types",
+      "path": "data/media-types/iana-media-types.json",
+      "source_id": "iana-media-types",
+      "source_url": "https://www.iana.org/assignments/media-types/media-types.xml",
+      "source_reference": "IANA Media Types registry; RFC 6838",
+      "source_retrieved_at": "2026-12-24T09:08:38Z",
+      "source_etag": null,
+      "source_last_modified": "Wed, 23 Dec 2026 18:06:27 GMT",
+      "snapshot_date": "2026-12-24",
+      "source_sha256": "ee8859a90d9154dfd3bd5eadfa7db8980fe594afaa393db9fc1933fc02d5ba79",
+      "dataset_sha256": "9bb7595980054c37af5de1a8bfce5e333fa2310818fab2e9c17020d3b798ea34",
+      "schema_id": "https://lists.technehub.com/schemas/v1.0.0/iana-media-types.schema.json",
+      "parser_path": "scripts/parse-iana.py",
+      "parser_sha256": "60efdd76e6320cdabb90d7d7cadcfa658c8eb4e67368402acbcc792b0bb7ded5",
+      "transformation_policies": [
+        "iana-xml-to-json:v1",
+        "person-xref-redaction:v1"
+      ]
+    },
+    {
+      "dataset_id": "iana-uri-schemes",
+      "path": "data/uri-schemes/iana-uri-schemes.json",
+      "source_id": "iana-uri-schemes",
+      "source_url": "https://www.iana.org/assignments/uri-schemes/uri-schemes.xml",
+      "source_reference": "IANA URI Schemes sub-registry uri-schemes-1; RFC 3986 and RFC 7595",
+      "source_retrieved_at": "2026-12-24T09:08:38Z",
+      "source_etag": null,
+      "source_last_modified": "Fri, 18 Dec 2026 23:31:31 GMT",
+      "snapshot_date": "2026-12-24",
+      "source_sha256": "57f7b0cbfd6cc796654850b8819f82be5f0b512f1fb0f09982f46a6ed69dd0a5",
+      "dataset_sha256": "0969c58a681892b0aedb7fbfd8891b3c6ebfcb40d725dc9f42ba912b647855ba",
+      "schema_id": "https://lists.technehub.com/schemas/v1.0.0/iana-uri-schemes.schema.json",
+      "parser_path": "scripts/parse-iana.py",
+      "parser_sha256": "60efdd76e6320cdabb90d7d7cadcfa658c8eb4e67368402acbcc792b0bb7ded5",
+      "transformation_policies": [
+        "iana-xml-to-json:v1",
+        "person-xref-redaction:v1"
+      ]
+    },
+    {
+      "dataset_id": "ecf-matrix",
+      "path": "data/ecf-coordinates/coordinates.json",
+      "source_id": "ecf-matrix",
+      "source_url": "https://raw.githubusercontent.com/technehub-labs/dea-metaframework/main/framework/matrix.md",
+      "source_reference": "technehub-labs/dea-metaframework:framework/matrix.md; ECF 7 x 7 coordinate matrix",
+      "source_retrieved_at": "2026-12-24T09:08:38Z",
+      "source_etag": "\"4ff6c639acb37e9b8ee365353b798f139341db64f6707fedebb0864878fccfa8\"",
+      "source_last_modified": null,
+      "snapshot_date": "2026-12-24",
+      "source_sha256": "e5e483d8e5f0bdceffa294a45583eae06d24b29a261f23d8a83518918e4d7fb1",
+      "dataset_sha256": "ceb5a82447d62538619e32e18ef18821617a2e606bdaaaa5777a0ae24a447bbe",
+      "schema_id": "https://lists.technehub.com/schemas/v1.0.0/ecf-coordinates.schema.json",
+      "parser_path": "scripts/parse-ecf.py",
+      "parser_sha256": "69d1bae354172f7f8aba7e941dae032ec81862201bb842707eb5dc83035eedbe",
+      "transformation_policies": [
+        "ecf-markdown-matrix-extraction:v1"
+      ]
+    },
+    {
+      "dataset_id": "resolver-paths",
+      "path": "data/paths.tsv",
+      "source_id": "derived-resolver-paths",
+      "source_url": "https://github.com/technehub-labs/dea-catalog-references/blob/main/data/paths.tsv",
+      "source_reference": "Derived from the canonical IANA media-type and URI-scheme snapshots",
+      "source_retrieved_at": null,
+      "source_etag": null,
+      "source_last_modified": null,
+      "snapshot_date": null,
+      "source_sha256": null,
+      "dataset_sha256": "91de8c11017be0bb5a4498c804b8f62e68ac4ebd297c26aa58223e5f6e01633c",
+      "schema_id": "https://lists.technehub.com/schemas/v1.0.0/resolver-path-row.schema.json",
+      "parser_path": "scripts/_paths.py",
+      "parser_sha256": "0e6f7332bd90fcf0a6194ac146b0303137c59fbc4685c53ae0e6d065341f58d6",
+      "transformation_policies": [
+        "canonical-path-projection:v1"
+      ]
+    }
+  ]
+}
