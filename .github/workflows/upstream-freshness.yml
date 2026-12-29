@@ -74,6 +74,9 @@ jobs:
         run: python3 scripts/build-html.py
       - name: Validate generated publication
         run: python3 scripts/validate-data.py
+
+      - name: Verify machine-readable provenance
+        run: python3 scripts/provenance.py
       - name: Assemble Pages artifact with operational freshness metadata
         run: |
           mkdir -p _site/data

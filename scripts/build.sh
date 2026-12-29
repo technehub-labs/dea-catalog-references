@@ -47,7 +47,9 @@ python3 scripts/build-html.py
 ( cd data && sha256sum media-types/iana-media-types.json uri-schemes/iana-uri-schemes.json ecf-coordinates/coordinates.json paths.tsv ) > data/SHA256SUMS
 
 python3 scripts/validate-data.py 2>&1 | grep -v "^  warn:" || true  # warnings are upstream data oddities
-python3 scripts/validate-data.py >/dev/null  # the gate
+python3 scripts/validate-data.py >/dev/null  # the data and schema gate
+python3 scripts/provenance.py --generate --validation-reference "local build validation"
+python3 scripts/provenance.py  # verify generated lineage and content digests
 
 echo "build complete; SHA256SUMS:"
 cat data/SHA256SUMS

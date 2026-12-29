@@ -1,15 +1,44 @@
 # Data provenance
 
+## Machine-readable lineage
+
+The current, machine-readable lineage record is [`data/provenance.json`](../data/provenance.json). It is the authoritative location for dynamic snapshot facts; this document explains their meaning and the controls applied to them.
+
+The manifest is versioned independently from the dataset snapshots and their JSON Schema contracts. For each published dataset it records:
+
+- authoritative source identifier, URL and registry/source reference;
+- source retrieval timestamp, ETag and Last-Modified validator when supplied;
+- snapshot date and upstream source-body SHA-256;
+- published dataset content SHA-256;
+- schema contract identifier and parser implementation path/digest;
+- transformation and redaction policy identifiers;
+- repository build commit and workflow/run context;
+- validation status and a reference to the validating workflow result.
+
+It covers the two IANA mirrors, the ECF coordinate projection and the derived resolver path catalogue. The resolver catalogue is explicitly marked as derived from the canonical IANA snapshots rather than misrepresented as an independent upstream registry.
+
+`data/SHA256SUMS` remains the integrity manifest for the source JSON snapshots and resolver TSV. The provenance manifest records and verifies its digest and the individual dataset digests. It is intentionally not included in its own checksum manifest, avoiding a self-referential hash. Validation also recomputes parser digests and confirms that source metadata agrees with the source snapshots.
+
+Generate the manifest after the data and schema gates have passed:
+
+```bash
+python3 scripts/provenance.py --generate --validation-reference "local build validation"
+python3 scripts/provenance.py
+```
+
+The governed refresh workflow generates the manifest only after the refreshed snapshots pass validation, and records its workflow run URL. Routine validation, Pages publication and freshness publication verify the committed manifest before publication. A changed source, parser, schema identifier or dataset digest therefore requires an explicit lineage update in the same reviewed change.
+
+
 Every mirror in this repo traces back to an authoritative external source. This document records the source URL, the standard reference, the snapshot date, and the **canonical record schema** for each mirror.
 
 ## IANA media types (`data/media-types/iana-media-types.json`)
 
 - **Source URL**: <https://www.iana.org/assignments/media-types/media-types.xml>
 - **Standard**: RFC 6838 (Media Type Specifications and Registration Procedures)
-- **Snapshot date**: 2026-10-16
-- **Record count**: 2,366 canonical media types (one per `{type}/{clean-subtype}` pair)
-- **Per-top-level-type counts**: `application` 1,812 / `audio` 165 / `font` 6 / `haptics` 3 / `image` 88 / `message` 27 / `model` 44 / `multipart` 17 / `text` 107 / `video` 97 (sum: 2,366)
-- **Status counts**: `registered` 2,334 / `obsoleted` 18 / `deprecated` 8 / `obsolete` 6 (sum: 2,366)
+- **Snapshot date and retrieval time**: see the dataset metadata and `data/provenance.json`.
+- **Record count**: read the current `count` property; the manifest records the exact snapshot digest.
+- **Per-top-level-type counts**: read `per_type_counts` in the dataset JSON; do not duplicate dynamic counts in this document.
+- **Status counts**: read `status_counts` in the dataset JSON.
 - **Reproducible via**: `scripts/fetch-iana.sh` (re-fetch) + `scripts/parse-iana.py` (re-parse). The build is deterministic; only the snapshot date changes per fetch.
 - **Audit hash**: see `data/SHA256SUMS` row 1
 
@@ -44,8 +73,8 @@ Why this is done is documented in the long-form `docs/LICENSING-AND-LIA.md`; the
 - **Source URL**: <https://www.iana.org/assignments/uri-schemes/uri-schemes.xml>
 - **Sub-registry**: `uri-schemes-1` ("Uniform Resource Identifier (URI) Schemes"). The XML also contains three sibling sub-registries under `ipn-scheme-uri-*` (Ipn Scheme URI Allocator Identifiers, Default Allocator Node Numbers, Well-Known Service Numbers for BPv7); those are NOT mirrored here and would land as a separate slice if needed.
 - **Standard**: RFC 3986 (URI Generic Syntax) + RFC 7595 (URI Scheme Registration Procedures)
-- **Snapshot date**: 2026-10-16
-- **Record count**: 451 unique URI scheme names (Permanent 98 / Provisional 334 / Historical 18 / obsolete 1)
+- **Snapshot date and retrieval time**: see the dataset metadata and `data/provenance.json`.
+- **Record count**: read the current `count` and `status_counts` properties in the dataset JSON.
 - **Reproducible via**: `scripts/fetch-iana.sh` + `scripts/parse-iana.py`
 - **Audit hash**: see `data/SHA256SUMS` row 2
 
@@ -69,8 +98,8 @@ The pre-Slice-1 mirror truncated 12 URI-scheme descriptions where IANA's `<descr
 
 - **Source**: <https://github.com/technehub-labs/dea-metaframework/blob/main/framework/matrix.md> (file path `framework/matrix.md`)
 - **Standard**: ECF (Enterprise Concept Framework), defined by the dea-metaframework repo. The matrix `M = D x S` is the framework's center of gravity; 49 coordinates = 7 Domains x 7 Stages.
-- **Snapshot date**: 2026-10-16
-- **Coordinate count**: 49 (7 domains x 7 stages)
+- **Snapshot date and retrieval time**: see the dataset metadata and `data/provenance.json`.
+- **Coordinate count**: 49 (7 domains x 7 stages), checked against the current snapshot.
 - **Reproducible via**: `scripts/fetch-iana.sh` (also fetches the matrix.md) + `scripts/parse-ecf.py`
 - **Audit hash**: see `data/SHA256SUMS` row 3
 
@@ -103,6 +132,6 @@ If a consumer of this mirror needs canonical authority, point at the upstream so
 4. There are no case-insensitive duplicate canonical names.
 5. Every non-`registered` record carries an `annotation` field.
 6. Every record has a corresponding per-record HTML file.
-7. `data/SHA256SUMS` matches the on-disk JSON bytes.
+7. `data/SHA256SUMS` matches the on-disk JSON bytes.\n8. `data/provenance.json` verifies dataset, parser, schema and checksum lineage.
 
 Any non-`registered` record whose `superseded_by` cannot be resolved to a canonical `type/subtype` is logged as a warning (raw IANA text is preserved); this catches IANA's own annotation typos without rejecting the mirror.

@@ -59,6 +59,13 @@ jobs:
       - name: Run registry invariants
         run: python3 scripts/validate-data.py
 
+      - name: Generate machine-readable provenance
+        run: |
+          python3 scripts/provenance.py --generate \
+            --validation-reference "Governed source refresh run $GITHUB_RUN_ID" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          python3 scripts/provenance.py
+
       - name: Check patch hygiene
         run: git diff --check
 
